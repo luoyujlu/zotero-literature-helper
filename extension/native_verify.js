@@ -52,6 +52,17 @@
     }catch(e){tell('未加载清单：'+e.message+'。也可使用旁边的选择文件按钮。');}
     finally{el('loadlatest').disabled=false;}
   };
+  // Not connected yet: open the setup and say so, instead of leaving a closed section nobody notices.
+  let connected=false,checking=false;
+  const notConnected=()=>{
+    connected=false;el('native-setup').open=true;
+    el('setup-hint').textContent='第一次使用请先完成下面“首次设置与本机连接”的三步，否则无法加载清单和核验。';el('setup-hint').hidden=false;
+  };
+  el('ext-id').textContent=chrome.runtime.id;
+  el('copy-ext-id').onclick=async()=>{
+    try{await navigator.clipboard.writeText(chrome.runtime.id);el('ext-id-status').textContent=' 已复制。';}
+    catch(_){el('ext-id-status').textContent=' 自动复制未成功，请手动选中上面的编号复制。';}
+  };
   async function checkConnection(quiet=false) {
     const epoch=folderSelectionEpoch;
     try {
@@ -70,10 +81,21 @@
         await chrome.storage.local.set({workFolder:reply.folder});
       }
       el('connection-summary').textContent='本机已连接 · 设置';el('native-setup').open=false;
-      if(!quiet)tell('本机核验已连接：' + reply.folder);
-    } catch (e) { if(!quiet)fail(e); }
+      const wasConnected=connected;connected=true;el('setup-hint').hidden=true;
+      if(!quiet||(quiet==='auto'&&!wasConnected))tell('本机核验已连接：' + reply.folder);
+    } catch (e) {
+      if(/host not found|not registered|Specified native messaging host|Access to the specified native messaging host/i.test(String(e.message||e)))notConnected();
+      if(!quiet)fail(e);
+    }
   }
   el('checknative').onclick=()=>checkConnection();
+  // After double-clicking the connector the user comes back to this tab: check again by itself.
+  const recheck=async()=>{
+    if(connected||checking||document.visibilityState==='hidden')return;
+    checking=true;try{await checkConnection('auto');}finally{checking=false;}
+  };
+  document.addEventListener?.('visibilitychange',recheck);
+  globalThis.window?.addEventListener?.('focus',recheck);
   checkConnection(true);
   globalThis.finishDownloads = async () => {
     if(globalThis.manualRepairOpen){tell('请先确认或取消补录，再核验。');return;}
@@ -87,7 +109,7 @@
         reportPath=await globalThis.exportDownloadRecords();
         workFolder=WorkflowScripts.folder(el('workfolder').value);
         const reply = await call({action:'verify', workFolder, reportPath});
-        tell(`本批核验完成：通过 ${reply.verified} 篇；需要你查看 ${reply.needsReview} 篇。结果：${reply.report}。现在可执行第③步。`);
+        tell(`核验完成：通过 ${reply.verified} 篇；需要你查看 ${reply.needsReview} 篇。结果：${reply.report}。现在可执行第③步。`);
       };
       await navigator.locks.request('literature-pdf-verification', {ifAvailable:true}, async lock => {
         if (!lock) throw Error('已有核验任务正在运行，请等待完成。');

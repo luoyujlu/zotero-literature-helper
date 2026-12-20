@@ -448,8 +448,11 @@ $('pdfsettings').textContent=`打开 ${isEdgeBrowser?'Edge':'Chrome'} 的 PDF �
 $('pdfsettings').onclick=()=>chrome.tabs.create({url:isEdgeBrowser?'edge://settings/content/pdfDocuments':'chrome://settings/content/pdfDocuments',active:true});
 globalThis.exportDownloadRecords=async()=>{
   $('export').disabled=true;
-  const records=currentBatch.keys.map(key=>results[key]).filter(r=>r?.status==='downloaded');
-  const diagnostics=currentBatch.keys.map(key=>results[key]).filter(Boolean).map(r=>({itemKey:r.itemKey,doi:r.doi,title:r.title,status:r.status,detail:r.detail||'',lastPageState:r.lastPageState||null,attempts:r.attempts||[]}));
+  // The whole loaded list, across rounds (each round holds at most 15 papers per platform),
+  // plus anything this round added from outside it, such as a manual 补录 for an older list.
+  const scope=[...new Set([...queue.map(r=>DMBR.key(r)),...currentBatch.keys])];
+  const records=scope.map(key=>results[key]).filter(r=>r?.status==='downloaded');
+  const diagnostics=scope.map(key=>results[key]).filter(Boolean).map(r=>({itemKey:r.itemKey,doi:r.doi,title:r.title,status:r.status,detail:r.detail||'',lastPageState:r.lastPageState||null,attempts:r.attempts||[]}));
   const blob=new Blob([JSON.stringify({version:1,created:new Date().toISOString(),batchStartedAt:currentBatch.startedAt,records,diagnostics},null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   try{

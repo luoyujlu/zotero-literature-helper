@@ -21,4 +21,25 @@ async function run(fail=false, legacy=false){
  assert.equal(saved?.lastExportPath, fail?undefined:'D:/Downloads/论文下载/browser_downloads.json');
  assert.equal(get('pdfsettings').textContent,'打开 Edge 的 PDF 下载设置');
 }
-(async()=>{await run();await run(true);await run(false,true);console.log('Fixed-path export checks passed: latest batch only, restored after reopening, legacy history excluded, no file chooser, overwrite latest, success only after completion, interrupted export reported.');})().catch(e=>{console.error(e);process.exitCode=1;});
+// A loaded list larger than one round (15 per platform): the exported records must cover every
+// downloaded paper of the loaded list, not only the latest round. Papers outside the list stay out.
+async function wholeList(){
+ const elements=new Map();const el=()=>({textContent:'',disabled:false,append(){},replaceChildren(){}});
+ const get=id=>{if(!elements.has(id))elements.set(id,el());return elements.get(id);};
+ let blob;
+ class TestURL extends URL{static createObjectURL(b){blob=b;return 'blob:test';}static revokeObjectURL(){}}
+ const queue=Array.from({length:20},(_,i)=>({libraryID:1,itemKey:`K${i}`,title:`Paper ${i}`,doi:`10.1016/x${i}`}));
+ const results={'1_OTHER':{title:'Paper from another list',status:'downloaded'}};
+ queue.forEach((r,i)=>{results[`1_K${i}`]={...r,status:i===19?'skipped':'downloaded'};});
+ // The latest round only held the last 5 papers; papers 0-14 were downloaded in the round before.
+ const currentBatch={startedAt:'2026-12-20T01:00:00Z',keys:queue.slice(15).map(r=>`1_${r.itemKey}`)};
+ const chrome={storage:{local:{get:async()=>({results,queue,currentBatch}),set:async()=>{}}},downloads:{download:async()=>42,search:async()=>[{state:'complete',filename:'D:/Downloads/论文下载/browser_downloads.json'}]}};
+ const ctx=vm.createContext({navigator:{userAgent:'Chrome/142.0'},chrome,document:{getElementById:get,createElement:el},URL:TestURL,Blob,setTimeout:f=>setTimeout(f,0),console});
+ vm.runInContext(fs.readFileSync('extension/core.js','utf8')+'\n'+fs.readFileSync('extension/panel.js','utf8'),ctx);
+ await new Promise(r=>setImmediate(r));await get('export').onclick();
+ const out=JSON.parse(await blob.text());
+ assert.equal(out.records.length,19,'All 19 downloaded papers of the loaded list are exported, not just the latest round');
+ assert(!out.records.some(r=>r.title==='Paper from another list'),'Papers outside the loaded list are not exported');
+ assert.equal(out.diagnostics.length,20,'Diagnostics cover the whole loaded list');
+}
+(async()=>{await run();await run(true);await run(false,true);await wholeList();console.log('Fixed-path export checks passed: whole loaded list exported across rounds, restored after reopening, other lists excluded, no file chooser, overwrite latest, success only after completion, interrupted export reported.');})().catch(e=>{console.error(e);process.exitCode=1;});

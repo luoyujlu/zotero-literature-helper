@@ -41,7 +41,7 @@
 
 1. 到 [Releases](../../releases) 下载最新的 `zotero-literature-helper-vX.zip`（如 `zotero-literature-helper-v1.zip`），解压到一个固定的文件夹，例如 `D:\文献下载助手`。
 2. 在 Chrome（`chrome://extensions`）或 Edge（`edge://extensions`）打开"开发者模式"，点"加载解压缩的扩展"，选这个文件夹里的 `extension`。
-3. 打开助手，展开"首次设置与本机连接"，点"浏览文件夹"选中这个文件夹，再双击文件夹里的 `00_Connect_Verifier.cmd`（Mac：`00_Connect_Verifier.command`），最后点"检查连接"。
+3. 打开助手（还没连接时会自动展开"首次设置与本机连接"），点"浏览文件夹"选中这个文件夹，再双击文件夹里的 `00_Connect_Verifier.cmd`（Mac：`00_Connect_Verifier.command`），再回到助手页面，它会自动检查连接。
 
 连接程序会自动查找 Python（python.org 安装版、Anaconda / Miniconda、Microsoft Store 版、py 启动器、Homebrew、pyenv 等）。找不到时会提示你把 `python.exe`（Mac 为 `python3`）拖进窗口，并记住这个位置；也可以用环境变量 `LITERATURE_HELPER_PYTHON` 指定。
 

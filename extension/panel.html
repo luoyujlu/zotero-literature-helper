@@ -1,10 +1,12 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>文献下载助手</title><link rel="stylesheet" href="style.css">
 <main><p class="tag">文献下载助手 · v1</p><h1>获取论文，整理入库</h1>
 <p>三步：从 Zotero 导出清单 → 下载并核验 PDF → 附回 Zotero。<a href="platforms.html" target="_blank">支持的平台</a></p>
+<p id="setup-hint" class="note" role="status" hidden></p>
 <details id="native-setup"><summary id="connection-summary">首次设置与本机连接</summary>
 <ol><li>点击 <button id="browsefolder">浏览文件夹</button>，选择解压后的“文献下载助手”文件夹。浏览器询问保存权限时请允许。<p id="folder-selection" role="status"></p></li>
 <li>在该文件夹中双击 <code>00_Connect_Verifier.cmd</code>（Mac：<code>00_Connect_Verifier.command</code>）。</li>
-<li><button id="checknative">检查连接</button></li></ol>
+<li>回到本页面，助手会自动检查连接。也可以点 <button id="checknative">检查连接</button></li></ol>
+<p class="note">如果连接程序的窗口要求输入扩展编号：本扩展编号 <code id="ext-id"></code> <button id="copy-ext-id">复制扩展编号</button>，粘贴到那个窗口后按回车。<span id="ext-id-status" role="status"></span></p>
 <p class="note">需要 Python 3.10 或更高版本。移动文件夹或换电脑后需重新连接。</p>
 <details><summary>工作目录</summary>
 <label for="workfolder">工作目录（连接后自动填写）</label><input id="workfolder" placeholder="连接成功后自动填写"><button id="savefolder">保存目录</button>
@@ -29,7 +31,7 @@
 <label for="repair-file">已下载的 PDF（浏览器最近的下载）</label><select id="repair-file"><option value="">请选择文件</option></select>
 <button id="repair-refresh">刷新文件列表</button> <button id="repair-confirm">确认补录</button> <button id="repair-cancel">取消</button>
 <p id="repair-message" role="status"></p></div>
-<button id="verify">核验本批文件</button> <button id="repair-open">补录 PDF</button>
+<button id="verify">核验已下载文件</button> <button id="repair-open">补录 PDF</button>
 <details open><summary>论文处理结果</summary><table><thead><tr><th>论文</th><th>状态</th><th></th></tr></thead><tbody id="rows"></tbody></table>
 <button id="export-failed">导出未下载清单</button><p class="note">CSV 表格，含标题、DOI、状态、原因和链接，可用 Excel 打开，方便手动下载。</p><p id="failedstatus" role="status"></p></details>
 <details><summary>下载设置</summary>
@@ -46,5 +48,5 @@
 <p><strong>网站要验证或登录：</strong>在论文标签页完成，再点“验证完成，重试”。PDF 只预览不下载时，点阅读器里的下载按钮。</p>
 <p><strong>被网站封锁：</strong>本批会自动停下。隔几个小时、确认能正常打开论文页后再开始，不要反复刷新。</p>
 <p><strong>没有权限的论文：</strong>自动跳过并记录原因。学校已订阅但需要机构登录的，登录后再开始一批即可重试。</p>
-<p><strong>核验提示未连接：</strong>展开页面顶部“首次设置与本机连接”完成连接，再点“核验本批文件”。</p></details>
+<p><strong>核验提示未连接：</strong>展开页面顶部“首次设置与本机连接”完成连接，再点“核验已下载文件”。</p></details>
 </main><script src="platforms.js"></script><script src="core.js"></script><script src="page_probe.js"></script><script src="step_scripts.js"></script><script src="workflow.js"></script><script src="panel.js"></script><script src="manual_repair.js"></script><script src="native_verify.js"></script></html>

@@ -60,7 +60,7 @@ def read_connection_request():
 
 if __name__ == '__main__':
     try:
-        value = sys.argv[1] if len(sys.argv) > 1 else read_connection_request() or input('请粘贴助手页面复制的扩展编号，然后按回车：\n').strip()
+        value = sys.argv[1] if len(sys.argv) > 1 else read_connection_request() or input('请在助手页面“首次设置与本机连接”里点“复制扩展编号”，粘贴到这里后按回车：\n').strip()
         folder = install(value)
         print('已连接 Chrome 和 Edge。本机核验目录：' + folder)
         print('请返回助手点击“检查连接”，以后下载结束会自动核验，也可点击“核验已下载文件”。')

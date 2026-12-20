@@ -112,8 +112,8 @@
         currentBatch=updatedBatch;
         results=updated;if(fresh.queue)queue=fresh.queue;render();
       });
-      close();status('已补录：'+original.title+'。可继续补录；全部完成后点“核验本批文件”，再做第③步附回 Zotero。');
-      el('verifystatus').textContent='有新补录的 PDF。请重新点击“核验本批文件”，生成包含这些文件的附回清单。';
+      close();status('已补录：'+original.title+'。可继续补录；全部完成后点“核验已下载文件”，再做第③步附回 Zotero。');
+      el('verifystatus').textContent='有新补录的 PDF。请重新点击“核验已下载文件”，生成包含这些文件的附回清单。';
     }catch(e){tell('未补录：'+e.message);}
     finally{busy=false;for(const id of ['repair-confirm','repair-cancel','repair-paper','repair-file'])el(id).disabled=false;}
   };
