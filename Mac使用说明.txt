@@ -1,0 +1,20 @@
+Mac 首次使用
+
+1. 解压到固定文件夹，例如“文稿/文献下载助手”。
+2. 安装 Python 3.10 或更高版本（https://www.python.org/downloads/macos/）。PDF 解析组件已包含。
+3. 在 Chrome 或 Edge 的扩展管理页打开开发者模式，加载 extension 文件夹。
+4. 打开助手，在首次设置中点击“浏览文件夹”，选择解压后的“文献下载助手”，允许保存连接信息。
+5. 在所选文件夹双击 00_Connect_Verifier.command。扩展编号已保存，无需复制路径或编号。
+   若 macOS 显示安全拦截，先核实来源并按系统提示处理；程序不会关闭系统安全功能。
+6. 回到助手点击“检查连接”。以后使用三步流程，无需重复设置。
+
+复制 / 粘贴在 Mac 上使用 Command+C / Command+V。
+连接程序会自动找 Python 3.10 或更高版本（Homebrew、python.org 安装版、Anaconda / Miniconda、pyenv 等）。找不到时会提示你把 python3 拖进窗口再按回车，并记住这个位置。也可以设置环境变量 LITERATURE_HELPER_PYTHON 指定。
+如果双击 .command 提示没有权限，在“终端”运行：chmod +x 文件夹路径/*.command
+换电脑后重新从 Zotero 导出清单，不沿用旧电脑的条目编号。
+Safari 不适用。Mac 版本尚未实机验证，首次建议选 1–2 篇检查下载、核验与附回。
+
+技术说明：本机核验程序按需启动，不是常驻服务。只接受已登记扩展的连接和核验请求。
+连接配置位置依据 Chrome / Edge 官方文档：
+https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging
+https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/native-messaging

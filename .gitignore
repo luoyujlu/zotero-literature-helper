@@ -1,0 +1,25 @@
+# Files created on each user's own computer: never commit them.
+native_host.cmd
+native_host.json
+native_host.sh
+local_settings.json
+connection_request.json
+python_path.txt
+.verification.lock
+
+# Download data and reports
+download_report.json
+import_result.txt
+downloads/
+论文清单_*.json
+*.pdf
+
+# Release builds
+*.zip
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

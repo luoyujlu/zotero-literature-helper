@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>文献下载助手</title><link rel="stylesheet" href="style.css">
+<main><p class="tag">文献下载助手 · v1</p><h1>获取论文，整理入库</h1>
+<p>三步：从 Zotero 导出清单 → 下载并核验 PDF → 附回 Zotero。<a href="platforms.html" target="_blank">支持的平台</a></p>
+<details id="native-setup"><summary id="connection-summary">首次设置与本机连接</summary>
+<ol><li>点击 <button id="browsefolder">浏览文件夹</button>，选择解压后的“文献下载助手”文件夹。浏览器询问保存权限时请允许。<p id="folder-selection" role="status"></p></li>
+<li>在该文件夹中双击 <code>00_Connect_Verifier.cmd</code>（Mac：<code>00_Connect_Verifier.command</code>）。</li>
+<li><button id="checknative">检查连接</button></li></ol>
+<p class="note">需要 Python 3.10 或更高版本。移动文件夹或换电脑后需重新连接。</p>
+<details><summary>工作目录</summary>
+<label for="workfolder">工作目录（连接后自动填写）</label><input id="workfolder" placeholder="连接成功后自动填写"><button id="savefolder">保存目录</button>
+</details>
+<p id="scriptstatus" role="status"></p></details>
+
+<section><h2>① 导出论文清单</h2>
+<p class="note">建议先在 Zotero 选中这些条目，右键“查找可用 PDF”。能直接拿到开放获取全文的，就不用再下载。</p>
+<p>在 Zotero 选中论文，复制导出脚本并运行，然后加载清单。</p>
+<button id="copyexport">复制导出脚本</button> <button id="viewexport">查看脚本</button><p id="copyhint-export" role="status"></p>
+<button id="loadlatest">加载最新清单</button><p id="listname" role="status"></p><label>或选择其他清单 <input id="file" type="file" accept=".json"></label><p id="loaded"></p><p id="warnings" role="status"></p></section>
+
+<section><h2>② 下载并核验</h2>
+<p>点“开始下载”处理一批。每篇建议至少间隔 30 秒；同一平台每批最多 15 篇，超出的留到下一批。网站提示封锁或请求过于频繁时，本批立即停止。请保持本页面打开。</p>
+<div id="current-paper" hidden aria-live="polite"><p id="current-paper-label"></p><strong id="current-paper-title"></strong><p id="current-paper-doi"></p><a id="current-paper-link" target="_blank" rel="noopener noreferrer">打开论文网页</a></div>
+<div class="actions"><button id="start">开始下载</button><button id="stop" disabled>停止</button><button id="retry" hidden disabled>验证完成，重试</button><button id="skip" hidden disabled>跳过此篇</button><button id="manual-current" hidden disabled>补录这篇的 PDF</button></div>
+<p id="status" role="status">加载清单后开始下载。</p><p id="summary" role="status"></p><p id="verifystatus" role="status"></p>
+<div id="repair-panel" hidden>
+<h3 id="repair-title">补录 PDF</h3>
+<p>自动下载没成功、你自己下载了 PDF 时，在这里选论文和对应的文件。补录后计入已下载，随后一起核验、附回。</p>
+<label for="repair-paper">论文</label><select id="repair-paper"><option value="">请选择论文</option></select>
+<label for="repair-file">已下载的 PDF（浏览器最近的下载）</label><select id="repair-file"><option value="">请选择文件</option></select>
+<button id="repair-refresh">刷新文件列表</button> <button id="repair-confirm">确认补录</button> <button id="repair-cancel">取消</button>
+<p id="repair-message" role="status"></p></div>
+<button id="verify">核验本批文件</button> <button id="repair-open">补录 PDF</button>
+<details open><summary>论文处理结果</summary><table><thead><tr><th>论文</th><th>状态</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<button id="export-failed">导出未下载清单</button><p class="note">CSV 表格，含标题、DOI、状态、原因和链接，可用 Excel 打开，方便手动下载。</p><p id="failedstatus" role="status"></p></details>
+<details><summary>下载设置</summary>
+<label for="interval">每篇间隔</label> <input id="interval" type="number" min="0" max="86400" step="1" value="30"> 秒<p class="note">相邻两篇的开始时间至少相隔这么久。建议不少于 30 秒，间隔越短越容易触发数据库的访问限制。</p>
+<label for="userwait">等你处理的时间</label> <input id="userwait" type="number" min="1" max="86400" step="1" value="180"> 秒<p class="note">需要你验证、登录或补录时，最多等这么久，到时自动跳过这篇。（这和“PDF 下载最多等 3 分钟”是两回事，后者固定不变。）</p>
+<button id="pdfsettings">PDF 下载设置</button></details></section>
+
+<section><h2>③ 附回 Zotero</h2><p>复制附回脚本并在 Zotero 运行。只附回核验通过的 PDF；已有 PDF 的条目会跳过。</p><button id="copyimport">复制附回脚本</button> <button id="viewimport">查看脚本</button><p id="copyhint-import" role="status"></p>
+<details><summary>附回规则</summary><p>按清单里“条目 → PDF 文件”的对应关系附回，不比对标题、DOI 或作者。核验只看文件是否为完整、可打开的 PDF，不判断内容是不是这篇论文，所以补录时请选对文件。扫描件可以附回；损坏或加密的文件不附回，原文件保留。</p><p>核验结果在工作目录的 <code>download_report.json</code>，附回结果在 <code>import_result.txt</code>。</p></details></section>
+
+<details><summary>如何在 Zotero 运行脚本？</summary><p>Zotero → 工具 → 开发者 → 运行 JavaScript，粘贴脚本，勾选“异步 / Run as async function”，点击运行。</p><details id="scriptpreview"><summary>查看或手动复制脚本</summary><textarea id="scripttext" readonly></textarea></details></details>
+<details><summary>文件位置</summary><p>下载的 PDF 和下载记录：浏览器下载目录下的“论文下载”文件夹。核验报告和核验通过的 PDF：工作目录。</p><button id="export">导出下载记录</button> <button id="folder">打开下载文件夹</button><p id="exportstatus" role="status"></p></details>
+<details><summary>遇到问题？</summary>
+<p><strong>网站要验证或登录：</strong>在论文标签页完成，再点“验证完成，重试”。PDF 只预览不下载时，点阅读器里的下载按钮。</p>
+<p><strong>被网站封锁：</strong>本批会自动停下。隔几个小时、确认能正常打开论文页后再开始，不要反复刷新。</p>
+<p><strong>没有权限的论文：</strong>自动跳过并记录原因。学校已订阅但需要机构登录的，登录后再开始一批即可重试。</p>
+<p><strong>核验提示未连接：</strong>展开页面顶部“首次设置与本机连接”完成连接，再点“核验本批文件”。</p></details>
+</main><script src="platforms.js"></script><script src="core.js"></script><script src="page_probe.js"></script><script src="step_scripts.js"></script><script src="workflow.js"></script><script src="panel.js"></script><script src="manual_repair.js"></script><script src="native_verify.js"></script></html>

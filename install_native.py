@@ -1,0 +1,69 @@
+"""Register the local verifier for the current Windows user (Chrome and Edge)."""
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parent
+HOST = 'org.literature_helper.verify'
+
+def install(extension_id):
+    if not re.fullmatch('[a-p]{32}', extension_id):
+        raise ValueError('扩展编号应为 32 个小写字母；请使用页面的复制按钮。')
+    if sys.version_info < (3, 10):
+        raise ValueError('需要 Python 3.10 或更高版本。')
+    sys.path.insert(0, str(ROOT / 'packages'))
+    from pypdf import PdfReader
+    origin = f'chrome-extension://{extension_id}/'
+    path = ROOT / 'native_host.json'
+    origins = []
+    if path.exists():
+        old = json.loads(path.read_text(encoding='utf-8'))
+        origins = [x for x in old.get('allowed_origins', []) if re.fullmatch(r'chrome-extension://[a-p]{32}/', x)]
+    if origin not in origins: origins.append(origin)
+    python = Path(sys.executable).resolve()
+    if sys.platform == 'win32':
+        import winreg
+        if any(c in str(python) + str(ROOT) for c in '%!"\r\n'):
+            raise ValueError('请把文献下载助手文件夹放在不含 %、! 或引号的路径中。')
+        launcher = ROOT / 'native_host.cmd'
+        launcher.write_text('@echo off\nchcp 65001 >nul\nset PYTHONUTF8=1\n"' + str(python) + '" "' + str(ROOT / 'native_verify.py') + '" %1\n', encoding='utf-8')
+    elif sys.platform == 'darwin':
+        import shlex
+        launcher = ROOT / 'native_host.sh'
+        launcher.write_text('#!/bin/sh\nexec '+shlex.quote(str(python))+' '+shlex.quote(str(ROOT/'native_verify.py'))+' "$@"\n', encoding='utf-8')
+        launcher.chmod(0o700)
+    else:
+        raise ValueError('本安装程序支持 Windows 和 macOS。')
+    manifest = {'name': HOST, 'description': 'Local literature PDF verification',
+                'path': str(launcher), 'type': 'stdio', 'allowed_origins': origins}
+    data=json.dumps(manifest, ensure_ascii=False, indent=2)
+    path.write_text(data, encoding='utf-8')
+    if sys.platform == 'win32':
+        for browser in (r'Software\Google\Chrome', r'Software\Microsoft\Edge'):
+            with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, browser + '\\NativeMessagingHosts\\' + HOST, 0, winreg.KEY_WRITE) as key:
+                winreg.SetValueEx(key, '', 0, winreg.REG_SZ, str(path))
+    else:
+        for browser in ('Google/Chrome', 'Microsoft Edge'):
+            dest=Path.home()/'Library/Application Support'/browser/'NativeMessagingHosts'
+            dest.mkdir(parents=True,exist_ok=True)
+            (dest/(HOST+'.json')).write_text(data,encoding='utf-8')
+    return str(ROOT)
+
+def read_connection_request():
+    path=ROOT/'connection_request.json'
+    if not path.exists():return None
+    data=json.loads(path.read_text(encoding='utf-8-sig'))
+    if data.get('kind')!='literature-helper-connection' or not re.fullmatch('[a-p]{32}',str(data.get('extensionID',''))):
+        raise ValueError('连接信息无效，请在助手中重新点击浏览文件夹。')
+    return data['extensionID']
+
+if __name__ == '__main__':
+    try:
+        value = sys.argv[1] if len(sys.argv) > 1 else read_connection_request() or input('请粘贴助手页面复制的扩展编号，然后按回车：\n').strip()
+        folder = install(value)
+        print('已连接 Chrome 和 Edge。本机核验目录：' + folder)
+        print('请返回助手点击“检查连接”，以后下载结束会自动核验，也可点击“核验已下载文件”。')
+    except Exception as error:
+        print('连接未完成：' + str(error))
+        sys.exit(1)

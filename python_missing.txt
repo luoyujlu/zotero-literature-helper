@@ -1,0 +1,4 @@
+没有自动找到 Python 3.10 或更高版本。
+
+如果电脑上已经装了 Python：找到它的 python.exe（例如在 Anaconda 安装文件夹里），把它拖进这个窗口，然后按回车。助手会记住这个位置，以后不用再选。
+如果还没装：直接按回车关闭窗口，到 https://www.python.org/downloads/ 下载安装，安装时勾选“Add python.exe to PATH”，装好后再双击本文件。

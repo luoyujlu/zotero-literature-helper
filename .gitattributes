@@ -1,0 +1,4 @@
+# Mac scripts must keep LF line endings; Windows batch files keep CRLF.
+*.sh       text eol=lf
+*.command  text eol=lf
+*.cmd      text eol=crlf
