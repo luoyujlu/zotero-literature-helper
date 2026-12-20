@@ -39,7 +39,7 @@
 
 ## 安装
 
-1. 到 [Releases](../../releases) 下载最新的 `文献下载助手_x.y.z.zip`，解压到一个固定的文件夹，例如 `D:\文献下载助手`。
+1. 到 [Releases](../../releases) 下载最新的 `zotero-literature-helper-vX.zip`（如 `zotero-literature-helper-v1.zip`），解压到一个固定的文件夹，例如 `D:\文献下载助手`。
 2. 在 Chrome（`chrome://extensions`）或 Edge（`edge://extensions`）打开"开发者模式"，点"加载解压缩的扩展"，选这个文件夹里的 `extension`。
 3. 打开助手，展开"首次设置与本机连接"，点"浏览文件夹"选中这个文件夹，再双击文件夹里的 `00_Connect_Verifier.cmd`（Mac：`00_Connect_Verifier.command`），最后点"检查连接"。
 
@@ -91,7 +91,7 @@ for t in test_*.py; do PYTHONUTF8=1 PYTHONPATH=packages python "$t" || echo "FAI
 打发布包（只含用户需要的文件，不含测试）：
 
 ```bash
-python -I build_release.py . 文献下载助手_v1.zip
+python -I build_release.py . zotero-literature-helper-v1.zip
 ```
 
 ## 许可证

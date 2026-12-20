@@ -41,7 +41,7 @@ Please follow the terms of use of your institution and the publishers. Run Zoter
 
 ## Install
 
-1. Download the latest `文献下载助手_x.y.z.zip` from [Releases](../../releases) and unzip it into a permanent folder, e.g. `D:\文献下载助手`.
+1. Download the latest `zotero-literature-helper-vX.zip` (e.g. `zotero-literature-helper-v1.zip`) from [Releases](../../releases) and unzip it into a permanent folder, e.g. `D:\文献下载助手`.
 2. In Chrome (`chrome://extensions`) or Edge (`edge://extensions`) turn on Developer mode, click "Load unpacked" and choose the `extension` folder inside it.
 3. Open the helper, expand 首次设置与本机连接 (first-time setup), click 浏览文件夹 (browse) and pick the folder, then double-click `00_Connect_Verifier.cmd` (Mac: `00_Connect_Verifier.command`) in that folder, and finally click 检查连接 (check connection).
 
@@ -91,7 +91,7 @@ for t in test_*.py; do PYTHONUTF8=1 PYTHONPATH=packages python "$t" || echo "FAI
 Build the release zip (user files only, no tests):
 
 ```bash
-python -I build_release.py . 文献下载助手_v1.zip
+python -I build_release.py . zotero-literature-helper-v1.zip
 ```
 
 ## License
