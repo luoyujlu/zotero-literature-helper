@@ -8,6 +8,8 @@ It is meant for fetching dozens of subscription papers at once, for example when
 
 The interface and the bundled user guides are in Chinese.
 
+![Three steps: select items in Zotero → the extension downloads the PDFs → verify and attach them back to Zotero](docs/images/flow_en.png)
+
 ## What it does and does not do
 
 It does:
@@ -48,6 +50,8 @@ Please follow the terms of use of your institution and the publishers. Run Zoter
 The connector finds Python automatically (python.org, Anaconda / Miniconda, Microsoft Store, the py launcher, Homebrew, pyenv and more). If it cannot, it asks you to drag `python.exe` (Mac: `python3`) into the window and remembers it; you can also set the environment variable `LITERATURE_HELPER_PYTHON`.
 
 ## Everyday use
+
+![The helper page (Chinese interface): export the list, download and verify, attach to Zotero](docs/images/helper_page.png)
 
 1. **Export**: click 复制导出脚本 (copy export script), paste it into Zotero → Tools → Developer → Run JavaScript, tick "Run as async function" and run; then click 加载最新清单 (load latest list).
 2. **Download**: click 开始下载 (start). Each round is verified when it ends. Complete any login or verification in the paper's tab.
