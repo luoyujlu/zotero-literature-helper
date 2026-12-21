@@ -33,7 +33,7 @@ Publisher sites limit bursts of requests. By default the helper:
 - Recommends at most 15 papers per platform at a time; above that it warns but still downloads the whole list. Publishers are interleaved.
 - Stops the round at once when a site reports a block or too many requests, and requests nothing further.
 
-Please follow the terms of use of your institution and the publishers. Run Zotero's "Find Available PDF" first to get open-access copies.
+Please follow the terms of use of your institution and the publishers. Run Zotero's "Find Full Text" first to get open-access copies.
 
 ## Requirements
 
@@ -49,6 +49,8 @@ Please follow the terms of use of your institution and the publishers. Run Zoter
 ## Connect once
 
 Verifying and attaching use a local Python program. Connect the helper to it before the first use.
+
+![The first-time setup panel (Chinese interface): browse folder, check connection, copy extension ID](docs/images/setup_page.png)
 
 1. Click the **文献下载助手** icon in the browser toolbar to open the helper page. Until it is connected, **首次设置与本机连接** (first-time setup) at the top of the page opens by itself.
 2. Click **浏览文件夹** (browse folder) and select the unzipped helper folder. If the browser asks for permission, allow it.
