@@ -65,6 +65,15 @@ Verifying and attaching use a local Python program. Connect the helper to it bef
 
 If the connection window asks for the extension ID, click **复制扩展编号** (copy extension ID) in the helper page. Paste it into the window and press Enter.
 
+On a Mac, the first double-click on `00_Connect_Verifier.command` may be blocked with a message that the script cannot be opened. This happens because the script comes from the internet and is not notarized by Apple. To allow it:
+
+1. Close the message.
+2. Open **System Settings → Privacy & Security** and scroll down to **Security**. Find the entry for the blocked `00_Connect_Verifier.command`.
+3. Click **Open Anyway** next to it. Enter your Mac login password if asked.
+4. Double-click the script again. In the window that opens, click **Open**.
+
+You do this once per script. If `02_Verify_Downloads.command` is blocked, allow it the same way.
+
 The connector looks for Python 3.10 or later, including the python.org installer, Anaconda, Miniconda, the Microsoft Store version, the py launcher, Homebrew, and pyenv. If it finds none, it asks you to drag `python.exe` (Mac: `python3`) into the window and press Enter. The helper remembers that location. You can also set the environment variable `LITERATURE_HELPER_PYTHON`.
 
 If you move the helper folder or switch computers, repeat these steps.

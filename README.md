@@ -65,6 +65,15 @@
 
 连接窗口要求输入扩展编号时，在助手页面点 **复制扩展编号**，粘贴到窗口里，按回车。
 
+Mac 上第一次双击 `00_Connect_Verifier.command` 时，macOS 可能拦下它，提示无法打开。因为脚本是从网上下载的，没有经过 Apple 公证。放行步骤：
+
+1. 关掉提示窗口。
+2. 打开 **系统设置 → 隐私与安全性**，往下拉到 **安全性**，找到被阻止的 `00_Connect_Verifier.command`。
+3. 点旁边的 **仍要打开**，按提示输入 Mac 登录密码。
+4. 再双击一次脚本，在弹出的窗口里点 **打开**。
+
+每个脚本只需要放行一次。`02_Verify_Downloads.command` 被拦时也这样处理。
+
 连接程序会自动查找 Python 3.10 或更高版本，包括 python.org 安装版、Anaconda、Miniconda、Microsoft Store 版、py 启动器、Homebrew 和 pyenv。找不到时，窗口会让你把 `python.exe`（Mac 为 `python3`）拖进去，再按回车，助手会记住这个位置。也可以用环境变量 `LITERATURE_HELPER_PYTHON` 指定。
 
 移动助手文件夹或换电脑后，重新做一遍这几步。
