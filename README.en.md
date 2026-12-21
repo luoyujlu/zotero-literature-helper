@@ -53,38 +53,44 @@ The connector finds Python automatically (python.org, Anaconda / Miniconda, Micr
 
 ![The helper page (Chinese interface): export the list, download and verify, attach to Zotero](docs/images/helper_page.png)
 
-Before you start, select the items in Zotero and use right-click → Find Available PDFs. That gets the open-access full texts; the helper handles the rest.
+Before you start, select the items in Zotero, right-click, and choose **Find Full Text** (**Find Available PDF** in Zotero 6). Zotero gets the open-access full texts, and the helper handles the rest.
 
 ### Step 1: export the list
 
-1. In Zotero, select the items you need full texts for. You can select a whole collection (`Ctrl+A`). Items that already have a PDF are skipped.
-2. In the helper page, click 复制导出脚本 (copy export script).
-3. In Zotero, open Tools → Developer → Run JavaScript, paste the script, tick "Run as async function" and click Run. The script writes a `论文清单_<date>_<time>.json` list into the helper folder.
-4. Back in the helper, click 加载最新清单 (load latest list). When it shows 已载入 N 篇 (N papers loaded), you are ready.
+1. In Zotero, select the items that need full texts. The export skips items that already have a PDF.
+2. In the helper page, click **复制导出脚本** (copy export script).
+3. In Zotero, open **Tools → Developer → Run JavaScript** and paste the script.
+4. Select **Run as async function** and click **Run**.
+5. In the helper page, click **加载最新清单** (load latest list). The page shows 已载入 N 篇 (N papers loaded).
 
 ### Step 2: download and verify
 
-1. Click 开始下载 (start download). The helper opens each paper page in turn, with publishers interleaved, downloads the PDF and closes the tab. Keep the helper page open while it runs.
-2. Papers are 30 seconds apart by default, with a countdown on the page. You can change the interval under 下载设置 (download settings). More than 15 papers from one platform triggers a warning, but everything is still downloaded.
-3. If a page needs a login or a human check, the helper waits for you. Finish it in that paper's tab, then click 验证完成，重试 (done, retry). It waits 180 seconds by default, then skips the paper.
-4. If a site says you are making too many requests or blocks access, the round stops at once. Wait a few hours, check that paper pages open normally, then click start again. Papers already downloaded are not downloaded again.
-5. When all papers are processed, the helper verifies them automatically: each PDF must be complete and readable. Expand 论文处理结果 (results) to see the status of each paper.
+1. Click **开始下载** (start download). The helper opens each paper page, downloads the PDF, and closes the tab. Keep the helper page open while it runs.
+2. Downloads start 30 seconds apart by default. To change the interval, open **下载设置** (download settings).
+3. If a page asks for a login or a human check, the helper pauses. Complete the check in the paper's tab, then click **验证完成，重试** (done, retry). The helper skips a paper after 180 seconds.
+4. If a site reports too many requests or blocks access, the round stops at once. Wait a few hours, then click **开始下载** again. The helper does not download a paper twice.
+5. After the last paper, the helper checks that each PDF is complete and opens. See **论文处理结果** (results) for each paper.
 
-For papers the helper could not get:
-- Download the PDF yourself, click 补录 PDF (assign PDF) on that paper in the results table, pick the file, then click 核验已下载文件 (verify downloaded files).
-- To see everything that is missing, click 导出未下载清单 (export missing list) to get a CSV file.
+For papers that the helper could not download, you have two options:
+
+- Download the PDF yourself. In the results table, click **补录 PDF** (assign PDF) for that paper and select the file. Then click **核验已下载文件** (verify downloaded files).
+- Click **导出未下载清单** (export missing list) to get a CSV file of these papers.
 
 ### Step 3: attach to Zotero
 
-1. In the helper page, click 复制附回脚本 (copy attach script).
-2. Run it in Zotero the same way (Tools → Developer → Run JavaScript, "Run as async function").
-3. Verified PDFs are attached to their items, and a PDF icon appears next to each item. The result is shown in the window and saved as `import_result.txt` in the helper folder. Items that already have a PDF are skipped.
+1. In the helper page, click **复制附回脚本** (copy attach script).
+2. In Zotero, run the script the same way as in step 1.
+3. Zotero attaches each verified PDF to its item. Items that already have a PDF are skipped.
 
 ### Where the records are
 
-- Downloaded PDFs, the download record `browser_downloads.json` and the missing list: the 论文下载 folder in your browser's download folder.
-- The verification report `download_report.json` and the attach result `import_result.txt`: the helper folder.
-- These fixed-name files are replaced each time, and the previous ones are kept with a timestamp: download records in 论文下载/下载记录/, reports in 核验记录/, attach results in 附回记录/. Switching to a new list does not lose the old records.
+| File | Location | Older copies |
+| --- | --- | --- |
+| PDFs, the download record `browser_downloads.json`, and the missing list | `论文下载/` in your browser's download folder | `论文下载/下载记录/` |
+| Verification report `download_report.json` | The helper folder | `核验记录/` |
+| Attach result `import_result.txt` | The helper folder | `附回记录/` |
+
+Each run replaces the fixed-name files and keeps the old ones with a timestamp, so records from an earlier list stay available.
 
 ## Supported platforms
 
