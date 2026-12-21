@@ -58,15 +58,17 @@ def install(extension_id):
     if not connected:
         raise ValueError('Chrome 和 Edge 都无法写入连接配置：' + '；'.join(f'{n}：{e}' for n, e in failed))
     result = {'folder': str(ROOT), 'connected': connected, 'failed': failed}
-    # macOS keeps apps such as Chrome out of Downloads, Documents and Desktop:
-    # the browser then starts the verifier but it exits at once.
+    # Seen on a real Mac (2026-12-21): with the verifier inside ~/Downloads the
+    # browser starts it but it exits at once ("Native host has exited"); the same
+    # files in a home-folder subfolder work, and still read PDFs in ~/Downloads.
+    # Documents and Desktop are guarded by macOS the same way, so warn for them too.
     if sys.platform == 'darwin':
         for name, label in (('Downloads', '下载'), ('Documents', '文稿'), ('Desktop', '桌面')):
             guarded = Path.home() / name
             if ROOT == guarded or guarded in ROOT.parents:
-                result['warning'] = (f'助手文件夹在“{label}”（{name}）里。macOS 不让浏览器启动的程序读取这个文件夹，'
-                                     '检查连接时会显示“Native host has exited”。请把整个文件夹移到个人文件夹下'
-                                     '（例如 /Users/你的用户名/literature-helper），再运行一次本程序。')
+                result['warning'] = (f'助手文件夹在“{label}”（{name}）里。放在这里时，浏览器启动的核验程序会立即退出，'
+                                     '检查连接显示“Native host has exited”。请把整个文件夹放到个人文件夹下'
+                                     '（例如 /Users/你的用户名/literature-helper），再运行一次本程序。下载的 PDF 留在“下载”里没有关系。')
     return result
 
 def read_connection_request():

@@ -49,7 +49,7 @@ Publisher sites limit bursts of requests. By default the helper:
 
 ## Install
 
-1. Download `zotero-literature-helper-vX.zip` (X is the version number) from the [latest release](../../releases/latest). Unzip it into a permanent folder, for example `D:\文献下载助手`. On a Mac, put it directly in your home folder (for example `/Users/yourname/literature-helper`). Do not use Downloads, Documents, or Desktop: macOS stops the browser from starting the verifier there.
+1. Download `zotero-literature-helper-vX.zip` (X is the version number) from the [latest release](../../releases/latest). Unzip it into a permanent folder, for example `D:\文献下载助手`. On a Mac, put it directly in your home folder (for example `/Users/yourname/literature-helper`). Do not use Downloads, Documents, or Desktop: If you do, the verifier exits as soon as the browser starts it, and the connection check shows "Native host has exited".
 2. In Chrome (`chrome://extensions`) or Edge (`edge://extensions`), turn on **Developer mode**. Click **Load unpacked** and select the `extension` folder inside it.
 
 ## Connect once
@@ -96,6 +96,8 @@ For papers that the helper could not download, you have two options:
 - Download the PDF yourself. In the results table, click **补录 PDF** (assign PDF) for that paper and select the file. Then click **核验已下载文件** (verify downloaded files).
 - Click **导出未下载清单** (export missing list) to get a CSV file of these papers.
 
+If a save window opens for every download, turn off "Ask where to save each file before downloading" in the browser's download settings (Chrome: `chrome://settings/downloads`).
+
 If a paper's PDF only opens in the browser and is never downloaded, set the browser to download PDFs. Under **下载设置** (download settings), click **PDF 下载设置** (PDF download settings) to open that setting. In Chrome, choose "Download PDFs". In Edge, turn on "Always download PDF files".
 
 ### Step 3: attach to Zotero
@@ -120,10 +122,10 @@ PDF detection: ScienceDirect (Elsevier), ACS, Wiley, Springer, Nature, RSC, MDPI
 
 Access-state detection also covers Taylor & Francis, Cambridge and others. For other sites, assign PDFs manually.
 
-## Testing status (v1.5)
+## Testing status (v1.6)
 
 - Windows: tested with real papers (extension, local connection, download and verification).
-- macOS: the scripts target the bash 3.2 that ships with macOS and were checked by simulation, but **have not been run on a real Mac yet**. Mac users should try 1–2 papers first; reports are welcome.
+- macOS: tested on one Mac with Chrome: connection, real paper downloads (3 papers), and verification (3 passed). Attaching to Zotero has not been tested on a Mac yet. Keep the helper folder in your home folder, not in Downloads, Documents, or Desktop.
 
 ## Development
 
@@ -152,7 +154,7 @@ for t in tests/test_*.py; do PYTHONUTF8=1 python "$t" || echo "FAIL $t"; done
 Build the release zip (user files only, no tests):
 
 ```bash
-python -I tools/build_release.py . zotero-literature-helper-v1.5.zip
+python -I tools/build_release.py . zotero-literature-helper-v1.6.zip
 ```
 
 ## License

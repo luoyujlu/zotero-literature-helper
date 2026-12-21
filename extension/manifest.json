@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "文献下载助手",
-  "version": "1.5",
+  "version": "1.6",
   "description": "按 Zotero 清单获取论文 PDF；支持出版平台识别、手动补录、PDF 核验及附回。",
   "permissions": [
     "downloads",

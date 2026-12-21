@@ -91,7 +91,7 @@
         fail(e);
         const message=String(e.message||e);
         el('scriptstatus').textContent=/Native host has exited/i.test(message)
-          ? '连接未成功：Native host has exited（本机程序启动后立即退出）。Mac 上多半是助手文件夹放在“下载”“文稿”或“桌面”里：请把整个文件夹移到个人文件夹下，再双击一次 00_Connect_Verifier.command。'
+          ? '连接未成功：Native host has exited（本机程序启动后立即退出）。Mac 上多半是助手文件夹放在“下载”“文稿”或“桌面”里：请把整个文件夹放到个人文件夹下（例如 /Users/你的用户名/literature-helper），再双击一次那里的 00_Connect_Verifier.command。'
           : el('verifystatus').textContent;
       }
     }

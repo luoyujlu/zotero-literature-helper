@@ -47,7 +47,7 @@
 
 ## 安装
 
-1. 到 [Releases 最新版本](../../releases/latest) 下载 `zotero-literature-helper-vX.zip`（X 为版本号），解压到一个固定的文件夹，例如 `D:\文献下载助手`。Mac 上请放在个人文件夹下（例如 `/Users/你的用户名/literature-helper`），不要放在“下载”“文稿”或“桌面”里，否则 macOS 不让浏览器启动核验程序。
+1. 到 [Releases 最新版本](../../releases/latest) 下载 `zotero-literature-helper-vX.zip`（X 为版本号），解压到一个固定的文件夹，例如 `D:\文献下载助手`。Mac 上请放在个人文件夹下（例如 `/Users/你的用户名/literature-helper`），不要放在“下载”“文稿”或“桌面”里，否则浏览器启动的核验程序会立即退出（检查连接显示“Native host has exited”）。
 2. 在 Chrome（`chrome://extensions`）或 Edge（`edge://extensions`）打开 **开发者模式**，点 **加载解压缩的扩展**，选这个文件夹里的 `extension`。
 
 详细说明见解压后的 `使用说明.txt` 和 `Mac使用说明.txt`。
@@ -96,6 +96,8 @@
 - 自己下载 PDF，在结果表里点这篇的 **补录 PDF** 并选中文件，再点 **核验已下载文件**。
 - 点 **导出未下载清单**，得到一份列出这些论文的 CSV 表格。
 
+每篇下载都弹出保存窗口时，在浏览器下载设置（Chrome：`chrome://settings/downloads`）里关掉“下载前询问每个文件的保存位置”。
+
 论文的 PDF 只在浏览器里打开、一直不下载时，把浏览器设成直接下载 PDF。在 **下载设置** 里点 **PDF 下载设置** 可以直接打开这个设置页：Chrome 选"下载 PDF 文件"，Edge 打开"始终下载 PDF 文件"。
 
 ### 第 3 步：附回 Zotero
@@ -120,10 +122,10 @@
 
 访问状态识别另外覆盖 Taylor & Francis、Cambridge 等。其他网站可以用"补录"手动对应 PDF。
 
-## 验证情况（v1.5）
+## 验证情况（v1.6）
 
 - Windows：已实测扩展加载、本机连接、真实论文下载和核验。
-- macOS：脚本按 macOS 自带 bash 编写并做过模拟检查，**尚未在 Mac 实机上运行验证**。Mac 用户首次使用建议先选 1–2 篇试一遍下载、核验和附回，欢迎反馈。
+- macOS：已在一台 Mac 上用 Chrome 实测本机连接、真实论文下载（3 篇）和核验（通过 3 篇）；附回 Zotero 尚未在 Mac 上实测。助手文件夹要放在个人文件夹下，不要放在“下载”“文稿”或“桌面”里。
 
 ## 开发
 
@@ -152,7 +154,7 @@ for t in tests/test_*.py; do PYTHONUTF8=1 python "$t" || echo "FAIL $t"; done
 打发布包（只含用户需要的文件，不含测试）：
 
 ```bash
-python -I tools/build_release.py . zotero-literature-helper-v1.5.zip
+python -I tools/build_release.py . zotero-literature-helper-v1.6.zip
 ```
 
 ## 许可证
