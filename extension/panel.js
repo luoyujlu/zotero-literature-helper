@@ -269,12 +269,16 @@ async function downloadPDF(url,r,identity,ownedTabs){
         lastProbe=Date.now();
         const access=await inspectAccess(pdfTab);
         // The browser shows the PDF in its viewer instead of downloading it
-        // (Edge's default). Download the shown document once, under our name.
+        // (Edge's default). Download the shown document once, under our name,
+        // and only when its address passes the same identity check as a download.
         if(access.kind==='pdf_viewer'&&!viewerDownload){
           viewerDownload=true;
-          const shown=(await chrome.tabs.get(pdfTab.id).catch(()=>null))?.url||url;
-          id=await chrome.downloads.download({url:shown,filename:`论文下载/${DMBR.key(r)}.pdf`,conflictAction:'uniquify',saveAs:false});
-          activeDownload=id;continue;
+          const shown=(await chrome.tabs.get(pdfTab.id).catch(()=>null))?.url;
+          const target=shown&&DMBR.matchesDownload({url:shown},identity)?shown:null;
+          if(target){
+            id=await chrome.downloads.download({url:target,filename:`论文下载/${DMBR.key(r)}.pdf`,conflictAction:'uniquify',saveAs:false});
+            activeDownload=id;continue;
+          }
         }
         if(['site_blocked','rate_limited'].includes(access.kind)){const error=Error(access.kind);error.detail=access.reason||limitReasons[access.kind];throw error;}
         const blocked=['no_access','institution_login'].includes(access.kind);
