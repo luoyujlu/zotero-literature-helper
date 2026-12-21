@@ -116,11 +116,11 @@ Each run replaces the fixed-name files and keeps the old ones with a timestamp, 
 
 ## Supported platforms
 
-PDF detection: ScienceDirect (Elsevier), ACS, Wiley, Springer, Nature, RSC, MDPI.
+PDF detection: ScienceDirect (Elsevier), ACS, Wiley, Springer, Nature, RSC, MDPI, and, new in v1.5, The Lancet and JMIR. The rules for these two follow their live article pages but need more real-world testing.
 
 Access-state detection also covers Taylor & Francis, Cambridge and others. For other sites, assign PDFs manually.
 
-## Testing status (v1.4)
+## Testing status (v1.5)
 
 - Windows: tested with real papers (extension, local connection, download and verification).
 - macOS: the scripts target the bash 3.2 that ships with macOS and were checked by simulation, but **have not been run on a real Mac yet**. Mac users should try 1–2 papers first; reports are welcome.
@@ -152,7 +152,7 @@ for t in tests/test_*.py; do PYTHONUTF8=1 python "$t" || echo "FAIL $t"; done
 Build the release zip (user files only, no tests):
 
 ```bash
-python -I tools/build_release.py . zotero-literature-helper-v1.4.zip
+python -I tools/build_release.py . zotero-literature-helper-v1.5.zip
 ```
 
 ## License
