@@ -33,7 +33,13 @@ Publisher sites limit bursts of requests. By default the helper:
 - Recommends at most 15 papers per platform at a time; above that it warns but still downloads the whole list. Publishers are interleaved.
 - Stops the round at once when a site reports a block or too many requests, and requests nothing further.
 
-Please follow the terms of use of your institution and the publishers. Run Zotero's "Find Full Text" first to get open-access copies.
+## Before you use it
+
+- Download only papers that you are entitled to access, for your own research and reading.
+- Check the terms of use of your institution and of each publisher first. Some terms forbid any automated download, and a breach can get the whole institution blocked by the publisher.
+- Do not use the helper to build a large corpus. For large-scale access, use the publisher's official channel, such as the Elsevier [Text and Data Mining API](https://dev.elsevier.com/).
+- Run Zotero's **Find Full Text** first. Zotero gets the open-access copies, and the helper handles the rest.
+- The software is provided "as is" under the [MIT License](LICENSE). You are responsible for how you use it.
 
 ## Requirements
 
