@@ -1,5 +1,7 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const W=require('./extension/workflow.js'),D=require('./extension/core.js');
+const W=require('../extension/workflow.js'),D=require('../extension/core.js');
 async function run(folder,sep){
  const source=W.build(fs.readFileSync('01_导出所选条目.js','utf8'),folder);
  let path,data;

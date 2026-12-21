@@ -1,3 +1,5 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 // Every saved record keeps a timestamped copy, so loading a new list cannot wipe out
 // the records of an earlier list before it was verified and attached to Zotero.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');

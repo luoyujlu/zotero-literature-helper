@@ -1,5 +1,7 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const W=require('./extension/workflow.js');
+const W=require('../extension/workflow.js');
 for(const path of ['/Users/研究者/Papers with spaces','D:\\工具\\论文助手','C:\\a"b`$test','\\\\server\\share\\folder']){
  const code=W.build('const folder = "old";\nreturn folder;',path);
  assert.equal(vm.runInNewContext('(function(){'+code+'})()'),path);

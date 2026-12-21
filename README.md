@@ -53,9 +53,38 @@
 
 ![助手页面：导出清单、下载并核验、附回 Zotero](docs/images/helper_page.png)
 
-1. **导出**：在助手点"复制导出脚本"，到 Zotero"工具 → 开发者 → 运行 JavaScript"粘贴，勾选"异步"后运行；回到助手点"加载最新清单"。
-2. **下载**：点"开始下载"。一批结束后自动核验。需要登录或验证时，在论文标签页完成即可。
-3. **附回**：点"复制附回脚本"，同样在 Zotero 运行。只附回核验通过的 PDF，已有 PDF 的条目会跳过。
+开始前建议先在 Zotero 里选中这些条目，右键"查找可用 PDF"。开放获取的全文这样就能拿到，剩下的再交给助手。
+
+### 第 1 步：导出清单
+
+1. 在 Zotero 里选中要下载全文的条目，可以选一个分类里的全部条目（`Ctrl+A`）。已有 PDF 的条目会自动略过。
+2. 在助手页面点"复制导出脚本"。
+3. 在 Zotero 打开"工具 → 开发者 → 运行 JavaScript"，粘贴脚本，勾选"Run as async function"（异步运行），点"Run"。脚本会在助手文件夹里生成一份`论文清单_日期_时间.json`。
+4. 回到助手页面，点"加载最新清单"。看到"已载入 N 篇"就可以下载了。
+
+### 第 2 步：下载并核验
+
+1. 点"开始下载"。助手会按出版社穿插的顺序，逐篇打开论文页、下载 PDF，处理完一篇就关掉它的标签页。下载过程中请保持助手页面打开。
+2. 每两篇之间默认间隔 30 秒，页面上会显示倒计时。间隔可以在"下载设置"里改。同一平台超过 15 篇时会提醒，但照常下载。
+3. 遇到需要登录或人机验证的页面，助手会停下来等你。在那个论文标签页里完成登录或验证，再回到助手点"验证完成，重试"。默认等 180 秒，超时就跳过这一篇。
+4. 网站提示访问太频繁或被封锁时，本批立即停止。请隔几个小时，确认能正常打开论文页后再点"开始下载"，已下载的不会重复下载。
+5. 全部处理完后，助手会自动核验：检查每个 PDF 是否下载完整、能正常打开。展开"论文处理结果"可以看到每篇的状态。
+
+自动下载不成功的论文：
+- 自己在浏览器里下载 PDF，然后在结果表里点那一篇的"补录 PDF"，选中文件，再点"核验已下载文件"。
+- 想一次看清哪些没下到，点"导出未下载清单"，会得到一份 CSV 表格。
+
+### 第 3 步：附回 Zotero
+
+1. 在助手页面点"复制附回脚本"。
+2. 在 Zotero 用同样的方法运行（工具 → 开发者 → 运行 JavaScript，勾选"Run as async function"）。
+3. 运行结束后，核验通过的 PDF 会挂到对应条目下，Zotero 里每条右侧出现 PDF 图标。运行结果会显示在窗口里，也保存在助手文件夹的 `import_result.txt`。已有 PDF 的条目会跳过，不会重复添加。
+
+### 记录文件在哪
+
+- 下载的 PDF、下载记录 `browser_downloads.json`、未下载清单：浏览器下载目录里的"论文下载"文件夹。
+- 核验报告 `download_report.json`、附回结果 `import_result.txt`：助手文件夹。
+- 这些固定名字的文件每次都会更新，旧的会另存带时间的备份：下载记录在"论文下载/下载记录/"，核验报告在"核验记录/"，附回结果在"附回记录/"。换了清单也能找回以前的记录。
 
 ## 已支持的出版平台
 
@@ -79,23 +108,23 @@ native_verify.py    本机核验程序（native messaging host）
 verify_downloads.py PDF 核验
 install_native.py   登记本机核验程序
 01_*.js / 03_*.js   Zotero 导出和附回脚本
-test_*.cjs          JavaScript 测试（Node 18+）
-test_*.py           Python 测试（需要 reportlab）
-build_release.py    打发布包
+docs/images/        README 用图
+tests/              JavaScript 测试（Node 18+）和 Python 测试（部分需要 reportlab）
+tools/              打发布包的脚本
 ```
 
 运行测试：
 
 ```bash
-for t in test_*.cjs; do node "$t" || echo "FAIL $t"; done
+for t in tests/test_*.cjs; do node "$t" || echo "FAIL $t"; done
 python -m pip install reportlab
-for t in test_*.py; do PYTHONUTF8=1 PYTHONPATH=packages python "$t" || echo "FAIL $t"; done
+for t in tests/test_*.py; do PYTHONUTF8=1 python "$t" || echo "FAIL $t"; done
 ```
 
 打发布包（只含用户需要的文件，不含测试）：
 
 ```bash
-python -I build_release.py . zotero-literature-helper-v1.3.zip
+python -I tools/build_release.py . zotero-literature-helper-v1.3.zip
 ```
 
 ## 许可证

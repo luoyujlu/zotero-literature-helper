@@ -1,3 +1,5 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const rows=Array.from({length:7},(_,i)=>({libraryID:1,itemID:i+1,itemKey:`A000000${i}`,title:`Article ${i}`,doi:`10.1234/test${i}`,url:`https://www.sciencedirect.com/science/article/pii/S${i}`}));
 async function run({allDone=false,stop=false,interval}={}){

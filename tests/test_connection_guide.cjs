@@ -1,3 +1,5 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 // First-time connection guidance: open the setup when not connected, show the extension ID
 // with a copy button, and re-check the connection automatically when the user comes back.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');

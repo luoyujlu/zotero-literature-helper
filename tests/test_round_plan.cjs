@@ -1,5 +1,7 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const DMBR=require('./extension/core.js');
+const DMBR=require('../extension/core.js');
 const row=(i,doi,url='')=>({libraryID:1,itemID:i,itemKey:`R${String(i).padStart(7,'0')}`,title:`Paper ${i}`,doi,url});
 
 // Platform is read from the URL first, then from the DOI publisher prefix.

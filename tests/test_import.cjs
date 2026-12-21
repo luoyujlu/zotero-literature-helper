@@ -1,7 +1,9 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = fs.readFileSync(__dirname + '/03_附回Zotero.js', 'utf8');
+const source = fs.readFileSync(__dirname + '/../03_附回Zotero.js', 'utf8');
 async function check(change, expectImports) {
   let imports = 0;
   const row = {status:'verified',libraryID:1,itemID:123,itemKey:'ABCDEFGH',doi:'10.1234/test',title:'Test paper',file:'downloads/1_ABCDEFGH.pdf'};

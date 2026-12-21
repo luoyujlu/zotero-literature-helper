@@ -1,3 +1,5 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const row={libraryID:1,itemID:12,itemKey:'ABCDEFGH',title:'A dynamic membrane test',doi:'10.1234/test',url:'https://www.sciencedirect.com/science/article/pii/S123'};
 async function run(fail=false,profile=null,options={}){
@@ -43,7 +45,7 @@ async function run(fail=false,profile=null,options={}){
     ['MDPI','10.3390/membranes12020214','https://www.mdpi.com/2077-0375/12/2/214','https://www.mdpi.com/2077-0375/12/2/214/pdf']
   ];
   for(const [publisher,doi,article,pdf] of profiles){await run(false,{publisher,doi,article,pdf});await run(true,{publisher,doi,article,pdf});}
-  for(const rule of require('./extension/platforms.js').filter(p=>p.family!=='assisted')){
+  for(const rule of require('../extension/platforms.js').filter(p=>p.family!=='assisted')){
     const origin='https://'+rule.hosts[0].replace('*.','www.');const profile={publisher:rule.id,doi:'10.1234/test',article:origin+'/article/123',pdf:origin+'/content/main.pdf?article=123'};
     await run(false,profile);await run(true,profile);
   }

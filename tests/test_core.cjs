@@ -1,6 +1,8 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const D=require('./extension/core.js');
+const D=require('../extension/core.js');
 const row={libraryID:1,itemID:12,itemKey:'ABCDEFGH',title:'A dynamic membrane test',doi:'10.1234/TEST',url:'https://www.sciencedirect.com/science/article/abs/pii/S123'};
 assert.equal(D.validate({records:[row]})[0].doi,'10.1234/test');
 assert.throws(()=>D.validate({records:[row,row]}));

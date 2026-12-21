@@ -1,8 +1,11 @@
+# Tests import the program modules from the repository root.
+import sys as _sys; from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve().parent.parent; _sys.path[:0] = [str(_ROOT), str(_ROOT / 'packages')]
 """Re-verifying must not lose the previous download_report.json; it is moved to 核验记录/ first."""
 import json, os, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import verify_downloads as v
 
 class ReportArchive(unittest.TestCase):

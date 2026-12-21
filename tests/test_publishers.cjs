@@ -1,5 +1,7 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const D=require('./extension/core.js');
+const D=require('../extension/core.js');
 const source=fs.readFileSync('extension/panel.js','utf8');
 const pageCode=source.slice(source.indexOf('function readPage('),source.indexOf('async function inspect('));
 const title='Dynamic membrane filtration and cleaning performance';

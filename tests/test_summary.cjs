@@ -1,3 +1,5 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const paper=(i,extra={})=>({libraryID:1,itemID:i,itemKey:`S${String(i).padStart(7,'0')}`,title:`Paper ${i}`,doi:`10.1016/p${i}`,url:'',...extra});
 const queue=[paper(1),paper(2),paper(3),paper(4),paper(5),paper(6,{doi:'',manualOnly:true,manualReason:'缺少 DOI'}),paper(7,{title:'Has "quotes", and comma'})];

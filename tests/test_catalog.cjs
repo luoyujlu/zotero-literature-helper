@@ -1,5 +1,7 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const catalog=require('./extension/platforms.js'),D=require('./extension/core.js');
+const catalog=require('../extension/platforms.js'),D=require('../extension/core.js');
 const probe=fs.readFileSync('extension/page_probe.js','utf8');
 const manifest=JSON.parse(fs.readFileSync('extension/manifest.json','utf8'));
 const title='Cross disciplinary research methods for reliable evidence';

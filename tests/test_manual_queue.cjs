@@ -1,3 +1,5 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 async function run(mode){
  const elements=new Map(),el=()=>({textContent:'',disabled:true,value:'',append(){},replaceChildren(){}});

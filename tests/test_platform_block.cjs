@@ -1,3 +1,5 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const rows=[0,1,2].map(i=>({libraryID:1,itemID:i+1,itemKey:`A000000${i}`,doi:`10.1234/test${i}`,title:`Test article ${i}`,url:`https://www.sciencedirect.com/science/article/pii/S${i}`}));
 rows[2].url='https://pubs.acs.org/doi/10.1234/test2';

@@ -1,3 +1,6 @@
+# Tests import the program modules from the repository root.
+import sys as _sys; from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve().parent.parent; _sys.path[:0] = [str(_ROOT), str(_ROOT / 'packages')]
 import json
 from pathlib import Path
 import tempfile

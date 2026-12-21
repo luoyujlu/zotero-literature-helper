@@ -1,3 +1,5 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const src=fs.readFileSync('extension/panel.js','utf8');
 const code=src.slice(src.indexOf('function readAccessState('),src.indexOf('async function inspectAccess('));

@@ -1,4 +1,6 @@
-const assert=require('node:assert/strict'),fs=require('node:fs'),D=require('./extension/core.js');
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
+const assert=require('node:assert/strict'),fs=require('node:fs'),D=require('../extension/core.js');
 const row={libraryID:1,itemID:1,itemKey:'ABCDEFGH',title:'Test article',doi:'10.1002/test',url:''};
 let p=D.prepare({records:[row,{...row,itemID:2,itemKey:'BBBBBBBB',doi:''}]});
 assert.equal(p.records.length,2);assert.equal(p.excluded.length,0);assert.equal(p.records[1].manualOnly,true);

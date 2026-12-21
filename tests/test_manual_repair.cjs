@@ -1,3 +1,5 @@
+// Tests run from the repository root, wherever they are started from.
+process.chdir(require('node:path').join(__dirname, '..'));
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const article={libraryID:1,itemID:12,itemKey:'ABCDEFGH',title:'Manually downloaded article',doi:'',url:'https://unsupported.example/article',manualOnly:true};
 const other={libraryID:1,itemID:13,itemKey:'BBBBBBBB',title:'Previously downloaded article',status:'downloaded',downloadID:99,filename:'/Users/test/Downloads/other.pdf'};
