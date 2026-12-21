@@ -118,7 +118,7 @@
 
 访问状态识别另外覆盖 Taylor & Francis、Cambridge 等。其他网站可以用"补录"手动对应 PDF。
 
-## 验证情况（v1.3）
+## 验证情况（v1.4）
 
 - Windows：已实测扩展加载、本机连接、真实论文下载和核验。
 - macOS：脚本按 macOS 自带 bash 编写并做过模拟检查，**尚未在 Mac 实机上运行验证**。Mac 用户首次使用建议先选 1–2 篇试一遍下载、核验和附回，欢迎反馈。
@@ -150,7 +150,7 @@ for t in tests/test_*.py; do PYTHONUTF8=1 python "$t" || echo "FAIL $t"; done
 打发布包（只含用户需要的文件，不含测试）：
 
 ```bash
-python -I tools/build_release.py . zotero-literature-helper-v1.3.zip
+python -I tools/build_release.py . zotero-literature-helper-v1.4.zip
 ```
 
 ## 许可证

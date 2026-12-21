@@ -35,7 +35,7 @@ def handle(message):
         token=None
         try:token=json.loads((ROOT/'connection_request.json').read_text(encoding='utf-8-sig')).get('selectionToken')
         except (OSError,ValueError):pass
-        return {'ok': True, 'folder': str(ROOT), 'version': '1.3','selectionToken':token}
+        return {'ok': True, 'folder': str(ROOT), 'version': '1.4','selectionToken':token}
     if message['action'] == 'choose_folder':
         from folder_picker import choose_folder
         return {'ok':True, 'folder':choose_folder()}
