@@ -41,7 +41,7 @@ Please follow the terms of use of your institution and the publishers. Run Zoter
 
 ## Install
 
-1. Download the latest `zotero-literature-helper-vX.zip` (e.g. `zotero-literature-helper-v1.zip`) from [Releases](../../releases) and unzip it into a permanent folder, e.g. `D:\文献下载助手`.
+1. Download `zotero-literature-helper-vX.zip` (X is the version number) from the [latest release](../../releases/latest) and unzip it into a permanent folder, e.g. `D:\文献下载助手`.
 2. In Chrome (`chrome://extensions`) or Edge (`edge://extensions`) turn on Developer mode, click "Load unpacked" and choose the `extension` folder inside it.
 3. Open the helper (首次设置与本机连接, the first-time setup, opens by itself while not connected), click 浏览文件夹 (browse) and pick the folder, then double-click `00_Connect_Verifier.cmd` (Mac: `00_Connect_Verifier.command`) in that folder, then return to the helper tab: it checks the connection by itself.
 
