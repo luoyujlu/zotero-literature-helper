@@ -39,16 +39,25 @@ def install(extension_id):
                 'path': str(launcher), 'type': 'stdio', 'allowed_origins': origins}
     data=json.dumps(manifest, ensure_ascii=False, indent=2)
     path.write_text(data, encoding='utf-8')
-    if sys.platform == 'win32':
-        for browser in (r'Software\Google\Chrome', r'Software\Microsoft\Edge'):
-            with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, browser + '\\NativeMessagingHosts\\' + HOST, 0, winreg.KEY_WRITE) as key:
-                winreg.SetValueEx(key, '', 0, winreg.REG_SZ, str(path))
-    else:
-        for browser in ('Google/Chrome', 'Microsoft Edge'):
-            dest=Path.home()/'Library/Application Support'/browser/'NativeMessagingHosts'
-            dest.mkdir(parents=True,exist_ok=True)
-            (dest/(HOST+'.json')).write_text(data,encoding='utf-8')
-    return str(ROOT)
+    # Register each browser on its own: macOS can refuse writes to one app's
+    # data folder (Errno 1) while the other browser is still fine to connect.
+    connected, failed = [], []
+    for name, win_key, mac_folder in (('Chrome', r'Software\Google\Chrome', 'Google/Chrome'),
+                                      ('Edge', r'Software\Microsoft\Edge', 'Microsoft Edge')):
+        try:
+            if sys.platform == 'win32':
+                with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, win_key + '\\NativeMessagingHosts\\' + HOST, 0, winreg.KEY_WRITE) as key:
+                    winreg.SetValueEx(key, '', 0, winreg.REG_SZ, str(path))
+            else:
+                dest = Path.home()/'Library/Application Support'/mac_folder/'NativeMessagingHosts'
+                dest.mkdir(parents=True, exist_ok=True)
+                (dest/(HOST+'.json')).write_text(data, encoding='utf-8')
+            connected.append(name)
+        except OSError as error:
+            failed.append((name, str(error)))
+    if not connected:
+        raise ValueError('Chrome 和 Edge 都无法写入连接配置：' + '；'.join(f'{n}：{e}' for n, e in failed))
+    return {'folder': str(ROOT), 'connected': connected, 'failed': failed}
 
 def read_connection_request():
     path=ROOT/'connection_request.json'
@@ -61,8 +70,10 @@ def read_connection_request():
 if __name__ == '__main__':
     try:
         value = sys.argv[1] if len(sys.argv) > 1 else read_connection_request() or input('请在助手页面“首次设置与本机连接”里点“复制扩展编号”，粘贴到这里后按回车：\n').strip()
-        folder = install(value)
-        print('已连接 Chrome 和 Edge。本机核验目录：' + folder)
+        result = install(value)
+        print('已连接 ' + ' 和 '.join(result['connected']) + '。本机核验目录：' + result['folder'])
+        for name, reason in result['failed']:
+            print(f'{name} 未连接（{reason}）。只用 {name} 以外的浏览器可以忽略；需要 {name} 时，Mac 上请在“系统设置 → 隐私与安全性”里允许终端访问后再运行一次。')
         print('请返回助手点击“检查连接”，以后下载结束会自动核验，也可点击“核验已下载文件”。')
     except Exception as error:
         print('连接未完成：' + str(error))

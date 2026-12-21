@@ -7,6 +7,8 @@ Mac 首次使用
 5. 在所选文件夹双击 00_Connect_Verifier.command。扩展编号已保存，无需复制路径或编号。
    若 macOS 显示安全拦截，先核实来源并按系统提示处理；程序不会关闭系统安全功能。
 6. 回到助手页面，它会自动检查连接（也可点“检查连接”）。以后使用三步流程，无需重复设置。
+   连接窗口提示某个浏览器“未连接（Operation not permitted）”时：只用另一个浏览器可以忽略；需要它时，在“系统设置 → 隐私与安全性”里允许“终端”访问后，再双击一次 00_Connect_Verifier.command。
+7. 建议把浏览器设成直接下载 PDF：在助手“下载设置”里点“PDF 下载设置”，Chrome 选“下载 PDF 文件”，Edge 打开“始终下载 PDF 文件”。
 
 复制 / 粘贴在 Mac 上使用 Command+C / Command+V。
 连接程序会自动找 Python 3.10 或更高版本（Homebrew、python.org 安装版、Anaconda / Miniconda、pyenv 等）。找不到时会提示你把 python3 拖进窗口再按回车，并记住这个位置。也可以设置环境变量 LITERATURE_HELPER_PYTHON 指定。

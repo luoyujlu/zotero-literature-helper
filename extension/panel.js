@@ -253,7 +253,7 @@ async function downloadPDF(url,r,identity,ownedTabs){
     const pdfTab=await chrome.tabs.create({url,active:true});
     if(Number.isInteger(pdfTab.id)&&pdfTab.id>=0)ownedTabs.add(pdfTab.id);
     const deadline=Date.now()+180000;
-    let deniedCount=0,deniedKind='',lastProbe=0;
+    let deniedCount=0,deniedKind='',lastProbe=0,viewerDownload=false;
     while(Date.now()<deadline){
       if(skipRequested)throw Error('user_skipped');
       if(stopped)throw Error('stopped_pending_download');
@@ -268,12 +268,20 @@ async function downloadPDF(url,r,identity,ownedTabs){
       }else if(Date.now()-lastProbe>=2500){
         lastProbe=Date.now();
         const access=await inspectAccess(pdfTab);
+        // The browser shows the PDF in its viewer instead of downloading it
+        // (Edge's default). Download the shown document once, under our name.
+        if(access.kind==='pdf_viewer'&&!viewerDownload){
+          viewerDownload=true;
+          const shown=(await chrome.tabs.get(pdfTab.id).catch(()=>null))?.url||url;
+          id=await chrome.downloads.download({url:shown,filename:`论文下载/${DMBR.key(r)}.pdf`,conflictAction:'uniquify',saveAs:false});
+          activeDownload=id;continue;
+        }
         if(['site_blocked','rate_limited'].includes(access.kind)){const error=Error(access.kind);error.detail=access.reason||limitReasons[access.kind];throw error;}
         const blocked=['no_access','institution_login'].includes(access.kind);
         deniedCount=blocked?(deniedKind===access.kind?deniedCount+1:1):0;deniedKind=blocked?access.kind:'';
         if(deniedCount>=2){const error=Error(access.kind);error.detail=access.reason;throw error;}
       }
-      if(Date.now()-started>10000)status('等待真实 PDF 下载。请在新标签页完成验证；如果显示 PDF 阅读器但没有下载，请点阅读器的下载按钮。');
+      if(Date.now()-started>10000)status('等待真实 PDF 下载。请在新标签页完成验证。');
       await sleep(1000);
     }
     throw Error('download_timeout');

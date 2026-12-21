@@ -96,6 +96,8 @@ For papers that the helper could not download, you have two options:
 - Download the PDF yourself. In the results table, click **补录 PDF** (assign PDF) for that paper and select the file. Then click **核验已下载文件** (verify downloaded files).
 - Click **导出未下载清单** (export missing list) to get a CSV file of these papers.
 
+If a paper's PDF only opens in the browser and is never downloaded, set the browser to download PDFs. Under **下载设置** (download settings), click **PDF 下载设置** (PDF download settings) to open that setting. In Chrome, choose "Download PDFs". In Edge, turn on "Always download PDF files".
+
 ### Step 3: attach to Zotero
 
 1. In the helper page, click **复制附回脚本** (copy attach script).

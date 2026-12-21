@@ -23,6 +23,28 @@ class MacInstallTests(unittest.TestCase):
             self.assertTrue(launcher.startswith('#!/bin/sh\nexec '))
             self.assertIn('"$@"',launcher)
             self.assertNotIn('\r',launcher)
+    def test_one_browser_folder_refused(self):
+        # macOS can refuse writes to another app's data folder (Errno 1). The
+        # other browser must still be connected, and the refusal reported.
+        with tempfile.TemporaryDirectory(dir=installer.ROOT) as tmp:
+            root=Path(tmp)/'helper';root.mkdir()
+            home=Path(tmp)/'Home';home.mkdir()
+            real_mkdir=Path.mkdir
+            def guarded(self,*a,**k):
+                if 'Microsoft Edge' in str(self):raise PermissionError(1,'Operation not permitted',str(self))
+                return real_mkdir(self,*a,**k)
+            with patch.object(installer,'ROOT',root),patch.object(installer.sys,'platform','darwin'),patch.object(Path,'home',return_value=home),patch.object(Path,'mkdir',guarded):
+                result=installer.install('a'*32)
+            self.assertTrue((home/'Library/Application Support/Google/Chrome/NativeMessagingHosts'/f'{installer.HOST}.json').exists())
+            self.assertEqual(result['connected'],['Chrome'])
+            self.assertEqual([name for name,_ in result['failed']],['Edge'])
+    def test_every_browser_refused(self):
+        with tempfile.TemporaryDirectory(dir=installer.ROOT) as tmp:
+            root=Path(tmp)/'helper';root.mkdir()
+            home=Path(tmp)/'Home';home.mkdir()
+            def refuse(self,*a,**k):raise PermissionError(1,'Operation not permitted',str(self))
+            with patch.object(installer,'ROOT',root),patch.object(installer.sys,'platform','darwin'),patch.object(Path,'home',return_value=home),patch.object(Path,'mkdir',refuse):
+                with self.assertRaises(ValueError):installer.install('a'*32)
     def test_invalid_extension_rejected(self):
         with self.assertRaises(ValueError):installer.install('invalid;command')
 
