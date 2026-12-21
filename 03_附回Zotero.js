@@ -31,5 +31,12 @@ for (const row of Object.values(report.records)) {
 }
 const text = results.join('\n') || '没有核对通过且可导入的文件。请查看 download_report.json。';
 await Zotero.File.putContentsAsync(folder + sep + 'import_result.txt', text);
+// 另存一份带时间的附回结果，之后再附回也不会丢失这一次的记录。
+const now = new Date(), pad = n => String(n).padStart(2, '0');
+const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+try {
+    await Zotero.File.createDirectoryIfMissingAsync(folder + sep + '附回记录');
+    await Zotero.File.putContentsAsync(folder + sep + '附回记录' + sep + 'import_result_' + stamp + '.txt', text);
+} catch (_) {}
 return text;
 

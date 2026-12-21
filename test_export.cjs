@@ -5,7 +5,7 @@ async function run(fail=false, legacy=false){
  let options,blob,revoked=false,polls=0,saved;
  class TestURL extends URL{static createObjectURL(b){blob=b;return 'blob:test';}static revokeObjectURL(u){assert.equal(u,'blob:test');revoked=true;}}
  const records={old:{title:'Previous batch',status:'downloaded'},new:{title:'New batch',status:'downloaded'},failed:{title:'ACS failure',status:'skipped',detail:'no_pdf',lastPageState:{kind:'no_pdf'}}};
- const chrome={storage:{local:{get:async()=>({results:records,queue:[],...(legacy?{}:{currentBatch:{startedAt:"2026-11-23T01:00:00Z",keys:["new","failed"]}})}),set:async s=>{saved=s;}}},downloads:{download:async o=>{options=o;return 42;},search:async({id})=>{assert.equal(id,42);polls++;return [{state:fail?'interrupted':polls===1?'in_progress':'complete',filename:'D:/Downloads/论文下载/browser_downloads.json'}];}}};
+ const chrome={storage:{local:{get:async()=>({results:records,queue:[],...(legacy?{}:{currentBatch:{startedAt:"2026-11-23T01:00:00Z",keys:["new","failed"]}})}),set:async s=>{saved=s;}}},downloads:{download:async o=>{options??=o;return 42;},search:async({id})=>{assert.equal(id,42);polls++;return [{state:fail?'interrupted':polls===1?'in_progress':'complete',filename:'D:/Downloads/论文下载/browser_downloads.json'}];}}};
  const ctx=vm.createContext({navigator:{userAgent:'Edg/142.0'},chrome,document:{getElementById:get,createElement:el},URL:TestURL,Blob,setTimeout:f=>setTimeout(f,0),console});
  vm.runInContext(fs.readFileSync('extension/core.js','utf8')+'\n'+fs.readFileSync('extension/panel.js','utf8'),ctx);
  await new Promise(r=>setImmediate(r));await get('export').onclick();

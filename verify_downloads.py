@@ -14,6 +14,8 @@ def settings_path():
     return ROOT/'local_settings.json'
 
 def remember_source(path):
+    # A timestamped archive copy is a one-off re-verify; keep remembering the live record.
+    if re.fullmatch(r'browser_downloads_\d{8}_\d{6}(?: \(\d+\))?\.json',path.name,re.I):return
     settings_path().write_text(json.dumps({'report_path':str(path.resolve())},ensure_ascii=False,indent=2),encoding='utf-8')
 
 def default_sources():
@@ -82,6 +84,15 @@ def validate_pdf(path, row=None):
     except Exception:
         return False, 'PDF 无法解析，可能损坏或下载不完整'
 
+def archive_report(out):
+    # Keep the previous report under the time it was written, so re-verifying never loses it.
+    import time
+    folder=ROOT/'核验记录';folder.mkdir(exist_ok=True)
+    stamp=time.strftime('%Y%m%d_%H%M%S',time.localtime(out.stat().st_mtime))
+    dest=folder/f'download_report_{stamp}.json';n=1
+    while dest.exists():dest=folder/f'download_report_{stamp}_{n}.json';n+=1
+    out.replace(dest)
+
 def prepare(report_path):
     source=json.loads(report_path.read_text(encoding='utf-8-sig'))
     report={'version':2,'attachmentMode':'download_mapping','records':{}}
@@ -106,6 +117,7 @@ def prepare(report_path):
         if not dest.exists():shutil.copy2(path,dest)
         item.update(status='verified',file='downloads/'+key+'.pdf',sha256=digest,verificationMethod=reason)
     out=ROOT/'download_report.json'
+    if out.is_file():archive_report(out)
     pending=out.with_suffix('.json.tmp')
     pending.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     pending.replace(out)

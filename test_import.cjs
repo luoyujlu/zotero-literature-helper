@@ -10,7 +10,7 @@ async function check(change, expectImports) {
   const Zotero = {
     Items:{getByLibraryAndKey:()=>change.missing?null:item,getAsync:async()=>({deleted:false,attachmentContentType:'application/pdf',fileExists:async()=>true})},
     Libraries:{get:()=>({editable:!change.readonly,filesEditable:true})},
-    File:{getContentsAsync:async p=>p.endsWith('.json')?JSON.stringify({records:{x:row}}):(change.html?'<html':'%PDF-'),putContentsAsync:async()=>{}},
+    File:{getContentsAsync:async p=>p.endsWith('.json')?JSON.stringify({records:{x:row}}):(change.html?'<html':'%PDF-'),putContentsAsync:async()=>{},createDirectoryIfMissingAsync:async()=>{}},
     Attachments:{importFromFile:async args=>{assert.equal(args.parentItemID,123);imports++;}}
   };
   await vm.runInNewContext('(async()=>{'+source+'})()', {Zotero});

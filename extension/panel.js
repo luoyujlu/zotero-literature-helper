@@ -447,6 +447,17 @@ $('folder').onclick=()=>chrome.downloads.showDefaultFolder();
 const isEdgeBrowser=/Edg\//.test(navigator.userAgent||'');
 $('pdfsettings').textContent=`打开 ${isEdgeBrowser?'Edge':'Chrome'} 的 PDF 下载设置`;
 $('pdfsettings').onclick=()=>chrome.tabs.create({url:isEdgeBrowser?'edge://settings/content/pdfDocuments':'chrome://settings/content/pdfDocuments',active:true});
+// The fixed-name record is overwritten each time; a timestamped copy keeps earlier lists recoverable.
+async function archiveRecord(blob){
+  const now=new Date(),pad=n=>String(n).padStart(2,'0');
+  const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  const url=URL.createObjectURL(blob);
+  try{
+    await chrome.downloads.download({url,filename:`论文下载/下载记录/browser_downloads_${stamp}.json`,saveAs:false,conflictAction:'uniquify'});
+    return '另存了一份带时间的备份（论文下载/下载记录）。';
+  }catch(e){return '带时间的备份未能保存：'+String(e.message||e);}
+  finally{setTimeout(()=>URL.revokeObjectURL(url),60000);}
+}
 globalThis.exportDownloadRecords=async()=>{
   $('export').disabled=true;
   // The whole loaded list, across rounds (a round can be stopped or halted part way),
@@ -465,7 +476,7 @@ globalThis.exportDownloadRecords=async()=>{
       if(!d||d.state==='interrupted')throw Error('下载记录保存失败，请重试');
       if(d.state==='complete'){
         await chrome.storage.local.set({lastExportPath:d.filename});
-        $('exportstatus').textContent=`下载记录已保存：${d.filename}。记录已保存。`;
+        $('exportstatus').textContent=`下载记录已保存：${d.filename}。${await archiveRecord(blob)}`;
         return d.filename;
       }
       await sleep(500);

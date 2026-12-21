@@ -59,7 +59,7 @@ PDF detection: ScienceDirect (Elsevier), ACS, Wiley, Springer, Nature, RSC, MDPI
 
 Access-state detection also covers Taylor & Francis, Cambridge and others. For other sites, assign PDFs manually.
 
-## Testing status (v1.2)
+## Testing status (v1.3)
 
 - Windows: tested with real papers (extension, local connection, download and verification).
 - macOS: the scripts target the bash 3.2 that ships with macOS and were checked by simulation, but **have not been run on a real Mac yet**. Mac users should try 1–2 papers first; reports are welcome.
@@ -91,7 +91,7 @@ for t in test_*.py; do PYTHONUTF8=1 PYTHONPATH=packages python "$t" || echo "FAI
 Build the release zip (user files only, no tests):
 
 ```bash
-python -I build_release.py . zotero-literature-helper-v1.2.zip
+python -I build_release.py . zotero-literature-helper-v1.3.zip
 ```
 
 ## License
