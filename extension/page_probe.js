@@ -60,10 +60,12 @@ function probeArticle(record,catalog){
     aps:'a[href*="/pdf/"]',iop:'a[href$="/pdf"]',
     plos:'a[href*="article/file"],a[href*="type=printable"]',
     frontiers:'a[href$="/pdf"]',jstor:'a[href*="/stable/pdf/"]',muse:'a[href$="/pdf"]',
-    jstage:'a[href*="/_pdf"]',pmc:'a[href*="/pdf/"]',arxiv:'a[href*="/pdf/"]'
+    jstage:'a[href*="/_pdf"]',jmir:'a[href$="/PDF"]',pmc:'a[href*="/pdf/"]',arxiv:'a[href*="/pdf/"]'
   };
   for(const a of document.querySelectorAll(selectors[rule.family]||selectors.metadata)){
     if(/supplement|supporting|附录|补充/i.test(a.textContent||''))continue;
+    // JMIR pages also list related articles' PDFs: keep only this article's own.
+    if(rule.family==='jmir'&&a.href!==url.origin+url.pathname.replace(/\/$/,'')+'/PDF')continue;
     add(a.href,'article_link');
   }
   // Only use deterministic publisher routes once article identity has passed.
@@ -80,6 +82,7 @@ function probeArticle(record,catalog){
   }
   if(rule.family==='jstor'&&/^\/stable\/[^/]+$/.test(url.pathname))add(url.origin+url.pathname.replace('/stable/','/stable/pdf/')+'.pdf','identifier_route');
   if(rule.family==='muse'&&/^\/article\/\d+$/.test(url.pathname))add(url.origin+url.pathname+'/pdf','identifier_route');
+  if(rule.family==='jmir'&&/^\/\d{4}\/\d+\/e\d+\/?$/.test(url.pathname))add(url.origin+url.pathname.replace(/\/$/,'')+'/PDF','identifier_route');
   if(rule.family==='jstage'&&url.pathname.includes('/_article'))add(url.origin+url.pathname.replace('/_article','/_pdf'),'identifier_route');
   if(!candidates.length)return {kind:'no_pdf',publisher:rule.id};
   const selected=candidates[0];
