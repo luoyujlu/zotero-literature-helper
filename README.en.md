@@ -43,11 +43,23 @@ Please follow the terms of use of your institution and the publishers. Run Zoter
 
 ## Install
 
-1. Download `zotero-literature-helper-vX.zip` (X is the version number) from the [latest release](../../releases/latest) and unzip it into a permanent folder, e.g. `D:\文献下载助手`.
-2. In Chrome (`chrome://extensions`) or Edge (`edge://extensions`) turn on Developer mode, click "Load unpacked" and choose the `extension` folder inside it.
-3. Open the helper (首次设置与本机连接, the first-time setup, opens by itself while not connected), click 浏览文件夹 (browse) and pick the folder, then double-click `00_Connect_Verifier.cmd` (Mac: `00_Connect_Verifier.command`) in that folder, then return to the helper tab: it checks the connection by itself.
+1. Download `zotero-literature-helper-vX.zip` (X is the version number) from the [latest release](../../releases/latest). Unzip it into a permanent folder, for example `D:\文献下载助手`.
+2. In Chrome (`chrome://extensions`) or Edge (`edge://extensions`), turn on **Developer mode**. Click **Load unpacked** and select the `extension` folder inside it.
 
-The connector finds Python automatically (python.org, Anaconda / Miniconda, Microsoft Store, the py launcher, Homebrew, pyenv and more). If it cannot, it asks you to drag `python.exe` (Mac: `python3`) into the window and remembers it; you can also set the environment variable `LITERATURE_HELPER_PYTHON`.
+## Connect once
+
+Verifying and attaching use a local Python program. Connect the helper to it before the first use.
+
+1. Click the **文献下载助手** icon in the browser toolbar to open the helper page. Until it is connected, **首次设置与本机连接** (first-time setup) at the top of the page opens by itself.
+2. Click **浏览文件夹** (browse folder) and select the unzipped helper folder. If the browser asks for permission, allow it.
+3. In that folder, double-click `00_Connect_Verifier.cmd` (Mac: `00_Connect_Verifier.command`). When the window shows 已连接 Chrome 和 Edge (connected), close it.
+4. Go back to the helper page. The helper checks the connection by itself and shows 本机已连接 (connected) at the top.
+
+If the connection window asks for the extension ID, click **复制扩展编号** (copy extension ID) in the helper page. Paste it into the window and press Enter.
+
+The connector looks for Python 3.10 or later, including the python.org installer, Anaconda, Miniconda, the Microsoft Store version, the py launcher, Homebrew, and pyenv. If it finds none, it asks you to drag `python.exe` (Mac: `python3`) into the window and press Enter. The helper remembers that location. You can also set the environment variable `LITERATURE_HELPER_PYTHON`.
+
+If you move the helper folder or switch computers, repeat these steps.
 
 ## Everyday use
 

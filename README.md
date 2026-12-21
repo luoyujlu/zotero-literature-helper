@@ -42,12 +42,24 @@
 ## 安装
 
 1. 到 [Releases 最新版本](../../releases/latest) 下载 `zotero-literature-helper-vX.zip`（X 为版本号），解压到一个固定的文件夹，例如 `D:\文献下载助手`。
-2. 在 Chrome（`chrome://extensions`）或 Edge（`edge://extensions`）打开"开发者模式"，点"加载解压缩的扩展"，选这个文件夹里的 `extension`。
-3. 打开助手（还没连接时会自动展开"首次设置与本机连接"），点"浏览文件夹"选中这个文件夹，再双击文件夹里的 `00_Connect_Verifier.cmd`（Mac：`00_Connect_Verifier.command`），再回到助手页面，它会自动检查连接。
-
-连接程序会自动查找 Python（python.org 安装版、Anaconda / Miniconda、Microsoft Store 版、py 启动器、Homebrew、pyenv 等）。找不到时会提示你把 `python.exe`（Mac 为 `python3`）拖进窗口，并记住这个位置；也可以用环境变量 `LITERATURE_HELPER_PYTHON` 指定。
+2. 在 Chrome（`chrome://extensions`）或 Edge（`edge://extensions`）打开 **开发者模式**，点 **加载解压缩的扩展**，选这个文件夹里的 `extension`。
 
 详细说明见解压后的 `使用说明.txt` 和 `Mac使用说明.txt`。
+
+## 首次连接（只做一次）
+
+核验和附回要用到本机的 Python 程序，第一次使用前先把助手和它连上。
+
+1. 点浏览器工具栏里的 **文献下载助手** 图标，打开助手页面。还没连接时，页面顶部的 **首次设置与本机连接** 会自动展开。
+2. 点 **浏览文件夹**，选中解压后的助手文件夹。浏览器询问权限时，点允许。
+3. 在这个文件夹里双击 `00_Connect_Verifier.cmd`（Mac 双击 `00_Connect_Verifier.command`）。窗口显示"已连接 Chrome 和 Edge"后，关掉窗口。
+4. 回到助手页面。助手会自动检查连接，连上后顶部一栏显示"本机已连接"。
+
+连接窗口要求输入扩展编号时，在助手页面点 **复制扩展编号**，粘贴到窗口里，按回车。
+
+连接程序会自动查找 Python 3.10 或更高版本，包括 python.org 安装版、Anaconda、Miniconda、Microsoft Store 版、py 启动器、Homebrew 和 pyenv。找不到时，窗口会让你把 `python.exe`（Mac 为 `python3`）拖进去，再按回车，助手会记住这个位置。也可以用环境变量 `LITERATURE_HELPER_PYTHON` 指定。
+
+移动助手文件夹或换电脑后，重新做一遍这几步。
 
 ## 日常使用
 
