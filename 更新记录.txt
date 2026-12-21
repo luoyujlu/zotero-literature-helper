@@ -4,6 +4,7 @@
 - 修正：Mac 上连接程序写某个浏览器的配置被系统拒绝（Operation not permitted）时，整个连接报失败。现在 Chrome 和 Edge 分开登记，有一个成功就算连上，另一个单独提示原因。
 - 修正：浏览器把 PDF 打开在内置阅读器里、不自动下载时（Edge 默认如此），助手会一直等到超时再跳过。现在助手发现阅读器里是 PDF，就自己下载这个 PDF，然后照常关标签页、处理下一篇。
 - 说明文档补充“把浏览器设成直接下载 PDF”的设置方法。
+- 新增 The Lancet 各刊（www.thelancet.com）：用文章页的 citation_pdf_url 下载正文。
 - 新增 JMIR（JMIR Publications 各刊，如 JMIR Public Health and Surveillance）：识别文章页的“Download PDF”（…/PDF）链接。
 
 v1.4（2026-12-21）

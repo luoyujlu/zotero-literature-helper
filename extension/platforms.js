@@ -22,6 +22,7 @@ const PlatformRegistry = [
  ['BMJ',['*.bmj.com'],'highwire','医学'],
  ['JAMA',['jamanetwork.com'],'metadata','医学'],
  ['NEJM',['www.nejm.org','ai.nejm.org','evidence.nejm.org'],'doi','医学'],
+ ['The Lancet',['www.thelancet.com'],'metadata','医学与公共卫生'],
  ['JMIR',['*.jmir.org'],'jmir','医学与公共卫生'],
  ['LWW',['journals.lww.com'],'metadata','医学'],
  ['Thieme',['www.thieme-connect.com','www.thieme-connect.de'],'metadata','医学'],
