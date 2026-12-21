@@ -26,7 +26,7 @@
 出版社网站会限制短时间内的大量访问。助手默认这样控制：
 
 - 每篇默认间隔 30 秒（建议值，可在"下载设置"里修改，低于 30 秒时会提醒）。
-- 同一平台每批最多 15 篇，不同出版社的论文穿插进行，超出的留到下一批。
+- 同一平台建议一次不超过 15 篇；超过时会提醒，但照常下载整份清单。不同出版社的论文穿插进行。
 - 网站提示封锁或请求过于频繁时，本批立即停止，不再请求后面的论文。
 
 请遵守你所在机构和出版商的使用条款。建议先在 Zotero 里对条目使用"查找可用 PDF"，开放获取的全文这样就能拿到。
@@ -59,7 +59,7 @@
 
 访问状态识别另外覆盖 Taylor & Francis、Cambridge 等。其他网站可以用"补录"手动对应 PDF。
 
-## 验证情况（v1.1）
+## 验证情况（v1.2）
 
 - Windows：已实测扩展加载、本机连接、真实论文下载和核验。
 - macOS：脚本按 macOS 自带 bash 编写并做过模拟检查，**尚未在 Mac 实机上运行验证**。Mac 用户首次使用建议先选 1–2 篇试一遍下载、核验和附回，欢迎反馈。
@@ -91,7 +91,7 @@ for t in test_*.py; do PYTHONUTF8=1 PYTHONPATH=packages python "$t" || echo "FAI
 打发布包（只含用户需要的文件，不含测试）：
 
 ```bash
-python -I build_release.py . zotero-literature-helper-v1.1.zip
+python -I build_release.py . zotero-literature-helper-v1.2.zip
 ```
 
 ## 许可证

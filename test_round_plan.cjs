@@ -10,19 +10,19 @@ assert.equal(DMBR.platformGroup(row(4,'10.1002/x')),'Wiley');
 assert.equal(DMBR.platformGroup(row(5,'10.9999/x')),'DOI 10.9999');
 assert.equal(DMBR.platformGroup(row(6,'')),'其他');
 
-// 20 Elsevier + 3 ACS + 2 manual-only: 15 Elsevier kept, platforms alternate, manual-only go last and are not capped.
+// 20 Elsevier + 3 ACS + 2 manual-only: every paper is kept (15 is only a recommendation), platforms alternate, manual-only go last.
 const sd=Array.from({length:20},(_,i)=>row(i+1,`10.1016/sd${i}`));
 const acs=Array.from({length:3},(_,i)=>row(101+i,`10.1021/acs${i}`));
 const manual=[{...row(201,''),manualOnly:true},{...row(202,''),manualOnly:true}];
 const plan=DMBR.planRound([...sd.slice(0,10),...acs,...sd.slice(10),...manual],15);
-assert.deepEqual(plan.deferred,{ScienceDirect:5});
-assert.equal(plan.selected.length,15+3+2);
+assert.deepEqual(plan.over,{ScienceDirect:20});
+assert.equal(plan.selected.length,20+3+2);
 assert.deepEqual(plan.selected.slice(0,6).map(r=>r.itemID),[1,101,2,102,3,103]);
 assert.deepEqual(plan.selected.slice(-2).map(r=>r.itemID),[201,202]);
-assert.deepEqual(plan.selected.filter(r=>r.doi.startsWith('10.1016/')).map(r=>r.itemID),sd.slice(0,15).map(r=>r.itemID),'Within a platform the original order is kept');
-assert.deepEqual(DMBR.planRound(sd.slice(0,4),15),{selected:sd.slice(0,4),deferred:{}});
+assert.deepEqual(plan.selected.filter(r=>r.doi.startsWith('10.1016/')).map(r=>r.itemID),sd.map(r=>r.itemID),'Within a platform the original order is kept');
+assert.deepEqual(DMBR.planRound(sd.slice(0,4),15),{selected:sd.slice(0,4),over:{}});
 
-// The panel requests only the planned papers and reports what was left for the next round.
+// One click downloads the whole list; a platform above the recommendation only gets a warning.
 (async()=>{
  const rows=Array.from({length:17},(_,i)=>row(i+1,`10.1234/t${i}`,`https://www.sciencedirect.com/science/article/pii/S${i}`));
  const elements=new Map(),element=()=>({textContent:'',value:'',disabled:false,append(){},replaceChildren(){}});
@@ -42,11 +42,9 @@ assert.deepEqual(DMBR.planRound(sd.slice(0,4),15),{selected:sd.slice(0,4),deferr
  const ctx=vm.createContext({finishDownloads:async()=>{},chrome,document:{getElementById:get,createElement:element},navigator:{locks:{request:async(n,o,f)=>f({})}},URL,Blob,setTimeout:f=>setTimeout(f,0),console});
  vm.runInContext(['platforms.js','core.js','panel.js'].map(f=>fs.readFileSync('extension/'+f,'utf8')).join('\n'),ctx);
  await new Promise(r=>setImmediate(r));await get('start').onclick();
- assert.deepEqual(opened,rows.slice(0,15).map(r=>r.itemID));
- assert.equal(stored.currentBatch.keys.length,15);
- assert.match(get('status').textContent,/留到下一轮：ScienceDirect 2 篇/);
- // The next round picks up the two that were left.
- opened.length=0;await get('start').onclick();
- assert.deepEqual(opened,[16,17]);
- console.log('Round plan checks passed: platform from URL or DOI, 15 per platform per round, platforms interleaved, manual-only last, leftovers reported and taken next round.');
+ assert.deepEqual(opened,rows.map(r=>r.itemID));
+ assert.equal(stored.currentBatch.keys.length,17);
+ assert.match(get('status').textContent,/ScienceDirect 17 篇.*建议.*15 篇/);
+ assert.doesNotMatch(get('status').textContent,/下一轮|下一批/);
+ console.log('Round plan checks passed: platform from URL or DOI, whole list in one round, platforms interleaved, manual-only last, warning above 15 per platform.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

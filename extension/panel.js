@@ -9,7 +9,7 @@ const validInterval=n=>Number.isSafeInteger(n)&&n>=0&&n<=86400;
 const intervalHint='每篇间隔请输入 0–86400 的整数秒。';
 const intervalWarning=n=>n<RECOMMENDED_INTERVAL_SECONDS?`每篇间隔 ${n} 秒，低于建议的 ${RECOMMENDED_INTERVAL_SECONDS} 秒，更容易触发数据库的访问限制。`:'';
 // Each round requests at most this many papers from any one platform.
-const PLATFORM_ROUND_LIMIT=15;
+const PLATFORM_RECOMMENDED=15;
 // Set when a site signals it is limiting access; the round ends so no further requests are made.
 let haltReason='';
 // manualFile is set by the补录 panel (manual_repair.js) while the queue waits on the current paper.
@@ -397,9 +397,10 @@ $('start').onclick=async()=>{
     running=true;stopped=false;haltReason='';$('start').disabled=true;$('file').disabled=true;$('interval').disabled=true;$('userwait').disabled=true;$('stop').disabled=false;
     try{
       const pending=queue.filter(r=>results[DMBR.key(r)]?.status!=='downloaded');
-      const plan=DMBR.planRound(pending,PLATFORM_ROUND_LIMIT);
+      const plan=DMBR.planRound(pending,PLATFORM_RECOMMENDED);
       const batch=plan.selected;
-      const deferredNote=Object.keys(plan.deferred).length?`每个平台每轮最多 ${PLATFORM_ROUND_LIMIT} 篇，留到下一轮：${Object.entries(plan.deferred).map(([g,n])=>`${g} ${n} 篇`).join('、')}。`:'';
+      const overNote=Object.keys(plan.over).length?`提醒：${Object.entries(plan.over).map(([g,n])=>`${g} ${n} 篇`).join('、')}，超过建议的同一平台一次 ${PLATFORM_RECOMMENDED} 篇，可能被网站限制访问；遇到封锁会立即停止。`:'';
+      if(overNote)status(overNote);
       currentBatch={startedAt:new Date().toISOString(),keys:batch.map(r=>DMBR.key(r))};
       await save();
       for(let i=0;i<batch.length&&!stopped&&!haltReason;i++){
@@ -408,13 +409,13 @@ $('start').onclick=async()=>{
         if(i+1<batch.length&&!stopped&&!haltReason){
           // Count from when this paper started, so the overall pace is one paper per interval.
           let secondsLeft=Math.max(0,Math.ceil((paperStarted+intervalSeconds*1000-Date.now())/1000));
-          while(secondsLeft>0&&!stopped){status(`${secondsLeft} 秒后处理下一篇（每篇间隔 ${intervalSeconds} 秒）…${intervalWarning(intervalSeconds)}`);await sleep(1000);secondsLeft--;}
+          while(secondsLeft>0&&!stopped){status(`${secondsLeft} 秒后处理下一篇（每篇间隔 ${intervalSeconds} 秒）…${intervalWarning(intervalSeconds)}${overNote}`);await sleep(1000);secondsLeft--;}
         }
       }
       const remaining=queue.filter(r=>results[DMBR.key(r)]?.status!=='downloaded').length;
       const completed=batch.filter(r=>results[DMBR.key(r)]?.status==='downloaded').length;
       const ending=stopped?'队列已停止':haltReason?`${haltReason}，本轮已提前停止，未再请求后面的论文。建议隔几个小时、确认能正常打开论文页后再开始下一轮`:'本轮结束';
-      status(`${ending}。本轮下载完成 ${completed} 篇；当前清单还有 ${remaining} 篇未下载。${deferredNote}${remaining?'可检查下方状态后再次开始。':'正在准备核验。'}`);
+      status(`${ending}。本轮下载完成 ${completed} 篇；当前清单还有 ${remaining} 篇未下载。${overNote}${remaining?'可检查下方状态后再次开始。':'正在准备核验。'}`);
       if(!stopped&&typeof globalThis.finishDownloads==='function')await globalThis.finishDownloads();
     }
     catch(e){
@@ -448,7 +449,7 @@ $('pdfsettings').textContent=`打开 ${isEdgeBrowser?'Edge':'Chrome'} 的 PDF �
 $('pdfsettings').onclick=()=>chrome.tabs.create({url:isEdgeBrowser?'edge://settings/content/pdfDocuments':'chrome://settings/content/pdfDocuments',active:true});
 globalThis.exportDownloadRecords=async()=>{
   $('export').disabled=true;
-  // The whole loaded list, across rounds (each round holds at most 15 papers per platform),
+  // The whole loaded list, across rounds (a round can be stopped or halted part way),
   // plus anything this round added from outside it, such as a manual 补录 for an older list.
   const scope=[...new Set([...queue.map(r=>DMBR.key(r)),...currentBatch.keys])];
   const records=scope.map(key=>results[key]).filter(r=>r?.status==='downloaded');

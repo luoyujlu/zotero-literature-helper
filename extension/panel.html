@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>文献下载助手</title><link rel="stylesheet" href="style.css">
-<main><p class="tag">文献下载助手 · v1.1</p><h1>获取论文，整理入库</h1>
+<main><p class="tag">文献下载助手 · v1.2</p><h1>获取论文，整理入库</h1>
 <p>三步：从 Zotero 导出清单 → 下载并核验 PDF → 附回 Zotero。<a href="platforms.html" target="_blank">支持的平台</a></p>
 <p id="setup-hint" class="note" role="status" hidden></p>
 <details id="native-setup"><summary id="connection-summary">首次设置与本机连接</summary>
@@ -20,7 +20,7 @@
 <button id="loadlatest">加载最新清单</button><p id="listname" role="status"></p><label>或选择其他清单 <input id="file" type="file" accept=".json"></label><p id="loaded"></p><p id="warnings" role="status"></p></section>
 
 <section><h2>② 下载并核验</h2>
-<p>点“开始下载”处理一批。每篇建议至少间隔 30 秒；同一平台每批最多 15 篇，超出的留到下一批。网站提示封锁或请求过于频繁时，本批立即停止。请保持本页面打开。</p>
+<p>点“开始下载”处理清单里全部未下载的论文。每篇建议至少间隔 30 秒；同一平台建议一次不超过 15 篇（超过时会提醒，但照常下载全部）。网站提示封锁或请求过于频繁时，本批立即停止。请保持本页面打开。</p>
 <div id="current-paper" hidden aria-live="polite"><p id="current-paper-label"></p><strong id="current-paper-title"></strong><p id="current-paper-doi"></p><a id="current-paper-link" target="_blank" rel="noopener noreferrer">打开论文网页</a></div>
 <div class="actions"><button id="start">开始下载</button><button id="stop" disabled>停止</button><button id="retry" hidden disabled>验证完成，重试</button><button id="skip" hidden disabled>跳过此篇</button><button id="manual-current" hidden disabled>补录这篇的 PDF</button></div>
 <p id="status" role="status">加载清单后开始下载。</p><p id="summary" role="status"></p><p id="verifystatus" role="status"></p>

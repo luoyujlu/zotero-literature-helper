@@ -115,19 +115,20 @@ const DMBR = {
     const known={'10.1016':'ScienceDirect','10.1021':'ACS','10.1002':'Wiley','10.1111':'Wiley','10.1007':'Springer','10.1038':'Nature','10.1039':'RSC','10.3390':'MDPI','10.1080':'Taylor & Francis','10.2166':'IWA Publishing'};
     return prefix?(known[prefix]||'DOI '+prefix):'其他';
   },
-  // One round: at most `cap` papers per platform, platforms taken in turn so the same site is not hit back to back.
-  // Manual-only papers make no requests, so they are not capped and go last.
-  planRound(records,cap) {
-    const groups=new Map(),manual=[],deferred={};
+  // One round takes the whole list, platforms in turn so the same site is not hit back to back.
+  // `recommended` is advice only: platforms above it are reported in `over` (platform -> count) for a warning.
+  // Manual-only papers make no requests, so they go last and never count.
+  planRound(records,recommended) {
+    const groups=new Map(),manual=[],over={};
     for(const r of records){
       if(r.manualOnly){manual.push(r);continue;}
       const g=this.platformGroup(r);if(!groups.has(g))groups.set(g,[]);groups.get(g).push(r);
     }
     const lists=[];
-    for(const [g,list] of groups){if(list.length>cap)deferred[g]=list.length-cap;lists.push(list.slice(0,cap));}
+    for(const [g,list] of groups){if(list.length>recommended)over[g]=list.length;lists.push(list);}
     const selected=[];
     for(let i=0;lists.some(l=>i<l.length);i++)for(const l of lists)if(i<l.length)selected.push(l[i]);
-    return {selected:[...selected,...manual],deferred};
+    return {selected:[...selected,...manual],over};
   },
   isPDFDownload(d) {
     if(/html/i.test(d.mime||''))return false;
