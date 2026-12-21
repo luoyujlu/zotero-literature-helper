@@ -45,6 +45,18 @@ class MacInstallTests(unittest.TestCase):
             def refuse(self,*a,**k):raise PermissionError(1,'Operation not permitted',str(self))
             with patch.object(installer,'ROOT',root),patch.object(installer.sys,'platform','darwin'),patch.object(Path,'home',return_value=home),patch.object(Path,'mkdir',refuse):
                 with self.assertRaises(ValueError):installer.install('a'*32)
+    def test_protected_folder_warned(self):
+        # Seen on a real Mac (2026-12-21): with the helper in ~/Downloads the
+        # connector said "connected" but Chrome's launch of the verifier exited
+        # at once. macOS guards Downloads, Documents and Desktop from it.
+        with tempfile.TemporaryDirectory(dir=installer.ROOT) as tmp:
+            home=Path(tmp)/'Home'
+            for place,warned in (('Downloads',True),('Documents',True),('Desktop',True),('literature-helper',False)):
+                root=home/place/'zotero-literature-helper-v1.5';root.mkdir(parents=True)
+                with patch.object(installer,'ROOT',root),patch.object(installer.sys,'platform','darwin'),patch.object(Path,'home',return_value=home):
+                    result=installer.install('a'*32)
+                self.assertEqual(bool(result.get('warning')),warned,place)
+                if warned:self.assertIn(place,result['warning'])
     def test_invalid_extension_rejected(self):
         with self.assertRaises(ValueError):installer.install('invalid;command')
 

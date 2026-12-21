@@ -47,7 +47,7 @@
 
 ## 安装
 
-1. 到 [Releases 最新版本](../../releases/latest) 下载 `zotero-literature-helper-vX.zip`（X 为版本号），解压到一个固定的文件夹，例如 `D:\文献下载助手`。
+1. 到 [Releases 最新版本](../../releases/latest) 下载 `zotero-literature-helper-vX.zip`（X 为版本号），解压到一个固定的文件夹，例如 `D:\文献下载助手`。Mac 上请放在个人文件夹下（例如 `/Users/你的用户名/literature-helper`），不要放在“下载”“文稿”或“桌面”里，否则 macOS 不让浏览器启动核验程序。
 2. 在 Chrome（`chrome://extensions`）或 Edge（`edge://extensions`）打开 **开发者模式**，点 **加载解压缩的扩展**，选这个文件夹里的 `extension`。
 
 详细说明见解压后的 `使用说明.txt` 和 `Mac使用说明.txt`。

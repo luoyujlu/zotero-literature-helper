@@ -49,7 +49,7 @@ Publisher sites limit bursts of requests. By default the helper:
 
 ## Install
 
-1. Download `zotero-literature-helper-vX.zip` (X is the version number) from the [latest release](../../releases/latest). Unzip it into a permanent folder, for example `D:\文献下载助手`.
+1. Download `zotero-literature-helper-vX.zip` (X is the version number) from the [latest release](../../releases/latest). Unzip it into a permanent folder, for example `D:\文献下载助手`. On a Mac, put it directly in your home folder (for example `/Users/yourname/literature-helper`). Do not use Downloads, Documents, or Desktop: macOS stops the browser from starting the verifier there.
 2. In Chrome (`chrome://extensions`) or Edge (`edge://extensions`), turn on **Developer mode**. Click **Load unpacked** and select the `extension` folder inside it.
 
 ## Connect once

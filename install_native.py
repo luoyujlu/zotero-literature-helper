@@ -57,7 +57,17 @@ def install(extension_id):
             failed.append((name, str(error)))
     if not connected:
         raise ValueError('Chrome 和 Edge 都无法写入连接配置：' + '；'.join(f'{n}：{e}' for n, e in failed))
-    return {'folder': str(ROOT), 'connected': connected, 'failed': failed}
+    result = {'folder': str(ROOT), 'connected': connected, 'failed': failed}
+    # macOS keeps apps such as Chrome out of Downloads, Documents and Desktop:
+    # the browser then starts the verifier but it exits at once.
+    if sys.platform == 'darwin':
+        for name, label in (('Downloads', '下载'), ('Documents', '文稿'), ('Desktop', '桌面')):
+            guarded = Path.home() / name
+            if ROOT == guarded or guarded in ROOT.parents:
+                result['warning'] = (f'助手文件夹在“{label}”（{name}）里。macOS 不让浏览器启动的程序读取这个文件夹，'
+                                     '检查连接时会显示“Native host has exited”。请把整个文件夹移到个人文件夹下'
+                                     '（例如 /Users/你的用户名/literature-helper），再运行一次本程序。')
+    return result
 
 def read_connection_request():
     path=ROOT/'connection_request.json'
@@ -72,6 +82,8 @@ if __name__ == '__main__':
         value = sys.argv[1] if len(sys.argv) > 1 else read_connection_request() or input('请在助手页面“首次设置与本机连接”里点“复制扩展编号”，粘贴到这里后按回车：\n').strip()
         result = install(value)
         print('已连接 ' + ' 和 '.join(result['connected']) + '。本机核验目录：' + result['folder'])
+        if result.get('warning'):
+            print('注意：' + result['warning'])
         for name, reason in result['failed']:
             print(f'{name} 未连接（{reason}）。只用 {name} 以外的浏览器可以忽略；需要 {name} 时，Mac 上请在“系统设置 → 隐私与安全性”里允许终端访问后再运行一次。')
         print('请返回助手点击“检查连接”，以后下载结束会自动核验，也可点击“核验已下载文件”。')

@@ -2,6 +2,8 @@
 (() => {
   const el = id => document.getElementById(id);
   const tell = text => { el('verifystatus').textContent = text; };
+  // Connection checks also report next to the 检查连接 button in the setup.
+  const tellSetup = text => { tell(text); el('scriptstatus').textContent = text; };
   const call = async message => {
     const reply = await chrome.runtime.sendNativeMessage('org.literature_helper.verify', message);
     if (!reply?.ok) throw Error(reply?.error || '本机程序未返回有效结果');
@@ -71,7 +73,7 @@
       if(selectingFolder||epoch!==folderSelectionEpoch)return;
       if(state.pendingFolderToken&&reply.selectionToken!==state.pendingFolderToken){
         el('native-setup').open=true;
-        if(!quiet)tell('浏览器仍连接旧文件夹。请先双击刚选文件夹中的连接程序，再检查连接。');
+        if(!quiet)tellSetup('浏览器仍连接旧文件夹。请先双击刚选文件夹中的连接程序，再检查连接。');
         return;
       }
       if(state.pendingFolderToken){await chrome.storage.local.set({pendingFolderToken:null,workFolder:reply.folder});el('workfolder').value=reply.folder;}
@@ -82,10 +84,16 @@
       }
       el('connection-summary').textContent='本机已连接 · 设置';el('native-setup').open=false;
       const wasConnected=connected;connected=true;el('setup-hint').hidden=true;
-      if(!quiet||(quiet==='auto'&&!wasConnected))tell('本机核验已连接：' + reply.folder);
+      if(!quiet||(quiet==='auto'&&!wasConnected))tellSetup('本机核验已连接：' + reply.folder);
     } catch (e) {
       if(/host not found|not registered|Specified native messaging host|Access to the specified native messaging host/i.test(String(e.message||e)))notConnected();
-      if(!quiet)fail(e);
+      if(!quiet){
+        fail(e);
+        const message=String(e.message||e);
+        el('scriptstatus').textContent=/Native host has exited/i.test(message)
+          ? '连接未成功：Native host has exited（本机程序启动后立即退出）。Mac 上多半是助手文件夹放在“下载”“文稿”或“桌面”里：请把整个文件夹移到个人文件夹下，再双击一次 00_Connect_Verifier.command。'
+          : el('verifystatus').textContent;
+      }
     }
   }
   el('checknative').onclick=()=>checkConnection();

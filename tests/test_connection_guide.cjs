@@ -14,6 +14,7 @@ async function setup({installed=false}={}){
   chrome:{storage:{local:{get:async()=>({}),set:async()=>{}}},runtime:{id:ID,sendNativeMessage:async(host,m)=>{
    if(m.action==='ping')pings++;
    if(!state.installed)throw Error('Specified native messaging host not found');
+   if(state.exited)throw Error('Native host has exited.');
    return {ok:true,folder:'D:\\文献下载助手',selectionToken:null};
   }}}});
  vm.runInContext(fs.readFileSync('extension/native_verify.js','utf8'),ctx);
@@ -47,5 +48,15 @@ async function setup({installed=false}={}){
  assert.equal(t.get('setup-hint').hidden,true);
  // 5. The connector's prompt points to the copy button that now exists.
  assert.match(fs.readFileSync('install_native.py','utf8'),/复制扩展编号/);
+ // 6. A failed check is shown next to the 检查连接 button, not only far down in step 2,
+ //    and "Native host has exited" points to the macOS protected-folder cause.
+ t=await setup({installed:true});
+ t.state.exited=true;
+ await t.get('checknative').onclick();
+ assert.match(t.get('scriptstatus').textContent,/Native host has exited/);
+ assert.match(t.get('scriptstatus').textContent,/下载|文稿|桌面/);
+ t.state.exited=false;
+ await t.get('checknative').onclick();
+ assert.match(t.get('scriptstatus').textContent,/已连接/,'a successful check is also shown next to the button');
  console.log('Connection guide checks passed: setup opens when not connected, extension ID shown and copied, automatic re-check on return, no re-check once connected, connector prompt points to the copy button.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

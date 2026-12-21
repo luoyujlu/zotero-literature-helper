@@ -1,6 +1,7 @@
 Mac 首次使用
 
-1. 解压到固定文件夹，例如“文稿/文献下载助手”。
+1. 解压到个人文件夹下的固定位置，例如 /Users/你的用户名/literature-helper（在访达按 Shift+Command+H 打开个人文件夹）。
+   不要放在“下载”“文稿”或“桌面”里：macOS 不让浏览器启动的核验程序读取这几个文件夹，检查连接会显示“Native host has exited”。
 2. 安装 Python 3.10 或更高版本（https://www.python.org/downloads/macos/）。PDF 解析组件已包含。
 3. 在 Chrome 或 Edge 的扩展管理页打开开发者模式，加载 extension 文件夹。
 4. 打开助手，在首次设置中点击“浏览文件夹”，选择解压后的“文献下载助手”，允许保存连接信息。
